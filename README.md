@@ -62,13 +62,15 @@ Full per-client steps live at [docs.octoparse.com/en/mcp](https://docs.octoparse
 
 ## Overview
 
-These skills connect coding agents to the hosted Octoparse MCP server (`https://mcp.octoparse.com`, Streamable HTTP, 17 tools, 300 requests per minute). No local CLI, browser runtime, Python or Node setup, or scraper SDK is required.
+Add these skills to Claude Code, Cursor, Codex, Antigravity, Gemini CLI, VS Code, or OpenClaw, and your agent connects to the hosted Octoparse MCP server (`https://mcp.octoparse.com`, 17 tools, 300 requests per minute, no local CLI or browser runtime). With one install, your agent can:
 
-- **Template Gallery (680+ templates across 8 languages).** Run maintained cloud templates for Google Maps, Amazon, LinkedIn, Indeed, Booking, TripAdvisor, Reddit, TikTok, YouTube, and regional directories including Gelbe Seiten, Pagesjaunes, Naver, Suumo, MercadoLibre, North Data, Pappers, and Hello Work.
-- **Octoparse Cloud Agent for uncovered sites.** Describe the target site, fields, and limits in plain language. Use **Quick Run** (`create_agent_data_task`) to collect a dataset once, or **Build & Run** (`create_agent_scraper`) to generate and launch a reusable Python scraper in Octoparse Cloud.
-- **Existing tasks from Octoparse Desktop.** List, re-run, schedule, diagnose, and export cloud-capable tasks you already built in Octoparse Desktop alongside Template Gallery and Cloud Agent tasks.
-- **Cloud schedules, diagnostics, and repair.** Set `OneTime` or `Recurring` schedules (Standard plan and above), update `agent_scraper` inputs, inspect subtask logs and page screenshots when a run returns 0 rows, and send error lines back to Cloud Agent so it repairs the scraper.
-- **Inline previews, partial recovery, and 5-format export.** Preview rows directly in chat, recover available rows after a failed or cancelled run, and export asynchronously to `Excel`, `CSV`, `JSON`, `XML`, or `HTML`.
+- **Scrape major platforms and regional directories.** Pick from 680+ maintained templates in the [Template Gallery](https://www.octoparse.com/template) across Google Maps, Amazon, LinkedIn, Indeed, Booking, TripAdvisor, Reddit, TikTok, YouTube, and local directories in 8 languages (Gelbe Seiten, Pagesjaunes, Naver, Suumo, MercadoLibre, North Data, Pappers, Hello Work).
+- **Collect data from any uncovered site in plain language.** When no template fits, Octoparse Cloud Agent inspects the live page in Octoparse Cloud and uses **Quick Run** (`create_agent_data_task`) to return a one-off structured dataset with no scraper code.
+- **Build reusable cloud scrapers without writing code.** Use Cloud Agent **Build & Run** (`create_agent_scraper`) to generate, test, and run a reusable Python scraper in Octoparse Cloud with editable inputs, without local Playwright or Crawlee code or container deploys.
+- **Re-run and export existing Octoparse Desktop tasks.** Find, run, schedule, and export cloud-capable tasks you already built in Octoparse Desktop alongside Template Gallery and Cloud Agent tasks.
+- **Schedule recurring cloud runs and keep data flowing.** Configure `OneTime` and `Recurring` schedules (Standard plan and above), adjust capacity and priority, and update `agent_scraper` inputs directly from chat.
+- **Diagnose 0-row runs and repair broken scrapers.** Inspect subtask logs and up to 10 page screenshots with `get_cloud_run_diagnostics`, then send error lines back to Cloud Agent (`send_agent_message`) so it repairs the scraper.
+- **Preview live rows, recover partial data, and export in 5 formats.** Inspect rows inline in chat, recover saved rows after a failed or cancelled run, and export asynchronously to `Excel`, `CSV`, `JSON`, `XML`, or `HTML`.
 
 ---
 
