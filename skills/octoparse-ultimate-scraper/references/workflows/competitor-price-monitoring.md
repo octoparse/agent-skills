@@ -6,7 +6,9 @@ templates collect e-commerce **detail** pages.
 If the user instead wants to discover what is selling in a category, that is
 `product-market-research.md` — the split is detail pages versus listing pages.
 
-Temu and TikTok Shop use a separate API; see `../dataset-capability.md`.
+For marketplaces not covered by a cloud template (including Temu or TikTok Shop, or
+niche/regional stores), use **Octoparse Cloud Agent** (`create_agent_scraper` for ongoing
+tracking, `create_agent_data_task` for a one-off check — see `../cloud-agent.md`).
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
@@ -48,8 +50,9 @@ storefront exposes.
 **A country template does not guarantee local currency.** Verified: scraping amazon.de
 returned prices in USD, because the cloud runner's location drives currency and shipping,
 not the site selection. If local currency matters, use a template with a postal-code or
-zip field (99 for Germany, 97 for the US) and set it. Otherwise tell the user prices may
-need conversion.
+zip field (99 for Germany, 97 for the US) and set it, or offer **Cloud Agent** with a
+geo-proxy (`country="DE"`, only after explicit user consent for extra proxy traffic
+charges; see `../cloud-agent.md`). Otherwise tell the user prices may need conversion.
 
 The ASIN variants (355, 99) are the cheapest per line. Prefer them whenever the user
 already has ASINs.
@@ -85,20 +88,25 @@ already has ASINs.
 Korea's e-commerce coverage is the strongest part of its template set — 13 templates,
 against zero for lead generation. Reach for it confidently here.
 
-## Step 3 — Repeat runs
+## Step 3 — Scheduled and repeat runs
 
-There is no scheduler in this toolset. Monitoring over time means re-running:
+Octoparse MCP supports **native cloud scheduling** via `update_scraper` (see
+`octoparse-task-manager`), as well as manual re-runs:
 
-    start_or_stop_task(taskId="<taskId>", action="start")
+    start_cloud_run(taskId="<taskId>")
 
-This bills again at full rate and draws on the monthly row allowance again. Say so before
-setting up a cadence: 500 products collected daily is 15,000 rows a month against an
-allowance of 2,000, and even a single 500-row pass spends a quarter of it. On a free
-account a weekly cadence over a small set is realistic; a daily one is not. Size against
-rows first, price second.
+Both scheduled and manual runs bill again at full rate and draw on the monthly row
+allowance each time. Do the row math before enabling a schedule: 500 products collected
+daily is 15,000 rows a month against a free allowance of 2,000, and even a single 500-row
+pass spends a quarter of it. On a free account a weekly cadence over a small set is
+realistic; a daily one is not. Size against rows first, price second.
 
-Re-running loses nothing: each run creates a new `lotNo`, and `search_tasks` finds prior
-runs by `taskName`. Use a stable, descriptive `taskName` so the history stays readable.
+Remember: a new schedule rule in `update_scraper` starts disabled until `state: "enabled"`
+is passed, and `times` use the account time zone (`timeZoneOffset` from `get_scraper`).
+
+Re-running loses nothing: each run creates a new `lotNo`, and `list_cloud_runs(taskId)`
+lists the run history (and `list_tasks(keyword=...)` finds the scraper by `taskName`).
+Use a stable, descriptive `taskName` so the history stays readable.
 
 ## Do not
 
@@ -110,13 +118,16 @@ runs by `taskName`. Use a stable, descriptive `taskName` so the history stays re
   stock, seller, variant, and shipping fields.
 - Promise price history. Every template returns the price at collection time; history
   only exists if the user re-runs and stores the results themselves.
-- Reach for a template for Temu or TikTok Shop. They are not in the template library —
-  use `../dataset-capability.md`.
+- Force an unrelated template onto an uncovered marketplace (such as Temu, TikTok Shop,
+  or a niche storefront) — route to **Octoparse Cloud Agent** (`create_agent_scraper` /
+  `create_agent_data_task`) instead.
+- Enable a daily or high-frequency schedule without checking monthly row volume against
+  the user's allowance.
 - Ignore the STANDARD gate on 2218, 97, 355, 99, 113, 1377, 1410, 315, and 804. Several
   are free per line, so the gate is invisible from the price column.
 
 ## Report
 
-Give the user: the template, the input key it needs (ASIN / URL / keyword), the fields
-returned, the per-run cost at their result size, and the fact that repeat monitoring is
-manual re-running rather than a schedule.
+Give the user: the template (or Cloud Agent scraper), the input key it needs (ASIN / URL
+/ keyword), the fields returned, the per-run row estimate, and the recurring schedule or
+manual re-run cadence sized to their monthly allowance.

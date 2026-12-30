@@ -41,9 +41,11 @@ Coverage is uneven, and saying so up front is better than a weak recommendation:
 | Italy | 5 | Pagine Gialle, Pagine Bianche, Europages |
 | **Korea** | — | not covered; see e-commerce and social |
 
-Korea is not covered for lead generation. Say so and offer the Korean templates that do
-exist — e-commerce and social are its strongest areas — rather than forcing a
-neighbouring-market template.
+Korea has no preset lead-generation templates. Say so plainly — never force a
+neighbouring-market template — and offer either **Octoparse Cloud Agent**
+(`../cloud-agent.md`) for a specific Korean public directory/site (without enabling a paid
+`country` proxy unless the user explicitly approves extra traffic fees), or the Korean
+templates that do exist (e-commerce and social are its strongest areas).
 
 ## Local discovery
 
@@ -178,7 +180,7 @@ Several directory templates expose a website column that is empty for most rows.
   collect detail pages internally; you would pay twice for the same rows.
 - Rule out 1576 or 2150 because the catalog shows no email field. Both hide their real
   output behind an internal second stage — the catalog marks these `unknown`, not absent.
-  Confirm against `search_templates(id=…)`.
+  Confirm against `get_template(templateId=…)`.
 - Offer a STANDARD-gated template (1577, 1053, 1352, 1677, 1865) to a free account
   without flagging the gate. Some of them are free per line, so the gate is invisible
   from the price.
@@ -191,4 +193,5 @@ actually get, and the honest gap. The gap is usually one of:
 - 1577 returns no email; enrichment is a separate, billed step
 - website-based enrichment only covers rows where the upstream website column is filled
 - a national directory covers one country — a multi-market ask needs one run per market
-- Korea is not covered for lead generation; its coverage is e-commerce and social
+- Korea has no preset lead-generation templates; its template coverage is e-commerce and
+  social (use Cloud Agent for specific Korean public directories)

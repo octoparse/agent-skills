@@ -34,7 +34,7 @@ Windows paths substitute `%USERPROFILE%` for `~` (`%APPDATA%` for OpenClaw).
 
 ### Cursor
 
-- **Tool ceiling of roughly 40 active tools.** Octoparse contributes 11. If other servers
+- **Tool ceiling of roughly 40 active tools.** Octoparse contributes 17. If other servers
   push the total past the ceiling, Octoparse tools silently stop appearing — disable
   another server rather than reconfiguring this one.
 - **Agent Mode must be on.** MCP tools are unavailable in Ask Mode.
@@ -63,8 +63,9 @@ These two behave nearly identically.
 - **Trust mode** may need to be granted before tools are callable.
 - **Tool filtering** can allow- or deny-list individual tools per server. If only some
   Octoparse tools appear, check the filter before assuming a connection problem.
-- Timeout is configurable per server; raise it if long-running `execute_task` calls are
-  cut off.
+- Timeout is configurable per server; raise it if long-running `create_template_scraper`,
+  `create_agent_scraper`, `create_agent_data_task`, or `get_agent_progress` calls (which
+  wait up to 45 seconds) are cut off.
 
 ### OpenClaw
 

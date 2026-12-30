@@ -111,13 +111,16 @@ global template.
 | 1116 <!-- id:1116 --> | Yahoo News Comments Scraper | Japan | **STANDARD** |
 | 884 <!-- id:884 --> | News Picks Article Scraper | Japan | **STANDARD** |
 
-**Instagram and Facebook are not covered.** When a brief names either, say so and run the
-platforms that are — X, Reddit, TikTok, and YouTube carry most brand conversation and are
-covered in depth above.
+**Instagram and Facebook have no preset cloud templates.** When a brief names either, say
+so plainly rather than substituting another platform silently. Run the covered platforms
+(X, Reddit, TikTok, and YouTube carry most brand conversation), and note that **Octoparse
+Cloud Agent** (`../cloud-agent.md`) can attempt public web pages where no template
+exists — while flagging that login-walled social platforms remain restricted.
 
 ## Do not
 
-- Promise Instagram or Facebook coverage. Neither exists.
+- Promise preset template coverage for Instagram or Facebook. Neither exists in the
+  template library.
 - Promise sentiment scores. Templates return post and comment text; scoring is a
   post-export step.
 - Chain a detail template after 288, 263, or 1838 — all three already run an internal

@@ -54,7 +54,7 @@ Three checks, in order:
    chain — run a small upstream sample and look.
 2. **Read the field name off the exported row, not off a schema.** `outputSchema`
    under-reports and uses different casing than the data. See `gotchas.md`.
-3. **Confirm the downstream input type** from `search_templates(id=…)`, specifically the
+3. **Confirm the downstream input type** from `get_template(templateId=…)`, specifically the
    field's `label` — it usually states the expected URL type outright ("Google Maps
    Listing Page URLs", "Website URL", "Detail page URLs").
 
@@ -88,3 +88,8 @@ Cost order matters. Run the cheap wide pass first, filter, then run the expensiv
 pass. The gap is routinely an order of magnitude — Stepstone bills roughly twenty times
 more per line for detail than for listing, and Kompass France and Idealista Italy show the
 same shape. Read both templates' live `pricing` before committing to a chain.
+
+If no downstream template fits the upstream site — or a custom two-stage workflow crosses
+sites that templates do not cover — use **Octoparse Cloud Agent** (`create_agent_scraper`
+or `create_agent_data_task`, see `references/cloud-agent.md`) rather than forcing an
+invalid chain.

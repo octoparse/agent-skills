@@ -70,8 +70,9 @@ Japan's industrial sourcing is well covered: IPROS by company (2178) or by produ
 For agency and software-vendor shortlisting, Clutch and GoodFirms carry ratings and
 service categories that registries do not.
 
-2006 is one of the 13 templates with an unusable slug (`aaaaaaaaa`) — look it up by id.
-LinkedIn templates are also the most fragile in the library; expect partial results.
+2006 is one of the 13 templates with an unusable slug (`aaaaaaaaa`) — look it up with
+`get_template(templateId=2006)`. LinkedIn templates are also the most fragile in the
+library; expect partial results.
 
 ## Typical sequence
 
@@ -86,8 +87,10 @@ enriching contacts for companies you are about to reject is wasted spend.
 
 ## Do not
 
-- Expect US or UK registry data. Coverage is Germany, France, and Japan only. For those
-  markets, say so rather than substituting a directory listing for filed data.
+- Expect preset US or UK registry templates. Template coverage is Germany, France, and
+  Japan only. For US/UK or other public registries (such as Companies House or SEC),
+  state the template gap rather than substituting a directory listing, and offer
+  **Octoparse Cloud Agent** (`../cloud-agent.md`) to scrape the public registry site.
 - Treat a Yellow-Pages-style directory as company data. `Gelbe Seiten`, `Pagesjaunes`,
   and `Yellow Pages` carry name, address, phone and category — not registration numbers,
   officers, or financials. They belong in `lead-generation.md`.

@@ -39,20 +39,31 @@ jobs:
           done
           exit $fail
 
-      # Manifests must stay parseable and agree on version — the two plugin
-      # ecosystems keep separate copies, so a bumped release can easily update one
-      # and leave the other serving a stale version string.
+      # Fails when agents/AGENTS.md drifts from skills/*/SKILL.md frontmatter.
+      - name: Generated AGENTS.md index
+        run: python3 scripts/sync_agents_md.py --check
+
+      # Manifests must stay parseable and agree on version — Agent Plugins,
+      # Claude Code, and Gemini CLI keep separate copies, so a bumped release can
+      # easily update one and leave another serving a stale version string.
       - name: Manifests
         run: |
           python3 - <<'PY'
           import json, sys
-          paths = ["plugin.json", "mcp.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"]
+          paths = [
+              "plugin.json",
+              "mcp.json",
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              "gemini-extension.json",
+          ]
           data = {p: json.load(open(p)) for p in paths}
           versions = {
               "plugin.json": data["plugin.json"]["version"],
               ".claude-plugin/plugin.json": data[".claude-plugin/plugin.json"]["version"],
               ".claude-plugin/marketplace.json": data[".claude-plugin/marketplace.json"]["metadata"]["version"],
               "marketplace plugin entry": data[".claude-plugin/marketplace.json"]["plugins"][0]["version"],
+              "gemini-extension.json": data["gemini-extension.json"]["version"],
           }
           if len(set(versions.values())) > 1:
               for k, v in versions.items():

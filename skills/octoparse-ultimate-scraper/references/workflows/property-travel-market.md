@@ -101,15 +101,17 @@ For Airbnb reviews rather than listings, see `review-reputation-analysis.md`.
 |---|---|---|---|
 | 1568 <!-- id:1568 --> | Check24 Flight Scraper | Germany | FREE |
 
-Flights are covered for Germany only. For any other market, say so rather than
-substituting a travel-aggregator template.
+Flights have a preset template for Germany only. For any other market, state the template
+gap rather than substituting a travel-aggregator template, and offer **Octoparse Cloud
+Agent** (`../cloud-agent.md`) if the user names a specific site.
 
 ## Do not
 
 - Promise live availability or bookable rates. Every template returns what the page
   showed at collection time; travel pricing moves within hours.
-- Promise German property data, or flight coverage outside Germany. Point the user at
-  the markets that are covered instead.
+- Promise preset German property templates, or preset flight templates outside Germany.
+  State the template coverage gap and offer Cloud Agent if the user wants to target a
+  specific portal.
 - Use 2156 Zillow Profile for property data — it returns agents.
 - Run detail templates across a whole listing result. Idealista Italy and Seloger both
   bill far more per line for detail than listing.

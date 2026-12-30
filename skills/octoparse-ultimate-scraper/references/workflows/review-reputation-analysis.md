@@ -4,7 +4,9 @@
 category tags — Reviews, E-Commerce, Travel, Maps, Directories — so the category tag is
 useless for finding them. Select on **where the reviews live**, below.
 
-Temu and TikTok Shop reviews use a separate API; see `../dataset-capability.md`.
+For platforms not covered by a preset cloud template (such as Temu, TikTok Shop, or niche
+review sites), route to **Octoparse Cloud Agent** (`create_agent_data_task` for a one-off
+pull, `create_agent_scraper` for recurring monitoring — see `../cloud-agent.md`).
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
@@ -61,9 +63,12 @@ Amazon review templates are per-country and are the richest in the library.
 | 37 <!-- id:37 --> | Rakuten Product Review Scraper | Japan | FREE | 10 |
 | 38 <!-- id:38 --> | Yahoo Shopping Review Scraper (by URL) | Japan | FREE | 10 |
 
-Review **text** for amazon.com is not covered. The global product template (2218, see
-`competitor-price-monitoring.md`) carries rating aggregates for US products; offer that,
-and say plainly that per-review text is not available for that marketplace.
+Review **text** for amazon.com has no preset cloud template. The global product template
+(2218, see `competitor-price-monitoring.md`) carries rating aggregates for US products —
+state plainly that no preset template extracts amazon.com review text rather than
+substituting another country's template, and offer **Octoparse Cloud Agent**
+(`../cloud-agent.md`) if they want to attempt direct review extraction (ask for explicit
+fee consent before enabling any paid `country` proxy).
 
 ## Travel
 
@@ -118,7 +123,9 @@ This section overlaps `social-listening.md`. The boundary: come here when the us
 | 926 <!-- id:926 --> | Openwork Job Reviews Scraper (Cloud only) | Japan | **STANDARD** |
 | 983 <!-- id:983 --> | Kununu.com Leads Scraper | Germany | FREE |
 
-Only Japan and Germany are covered. No Glassdoor template exists.
+Only Japan and Germany have preset employer-review templates. No Glassdoor template
+exists — state that plainly and offer **Octoparse Cloud Agent** if they want to target a
+public employer-review page.
 
 ## Do not
 
@@ -126,16 +133,18 @@ Only Japan and Germany are covered. No Glassdoor template exists.
   template computes sentiment. Analysis happens after export, by you or the user.
 - Run a review template as the first step. All of them need URLs or IDs for things
   already found — discovery comes first.
-- Assume one Amazon review template covers several countries, or that review text is
-  available for amazon.com.
-- Reach for a template for Temu or TikTok Shop reviews — use `../dataset-capability.md`
-  with `collectionType="reviews"`.
+- Assume one Amazon review template covers several countries, or silently substitute a
+  German/UK/JP/FR/IT Amazon template for amazon.com review text.
+- Force an unrelated template onto an uncovered review site (such as Temu, TikTok Shop,
+  or Glassdoor) — state the template gap plainly and offer **Octoparse Cloud Agent**
+  instead.
 - Quote review counts as complete. Most platforms cap how deep review pagination goes;
   a run returns a recent slice, not the full history.
 
 ## Report
 
-Give the user: which platforms are covered and which are not, the review volume actually
-collected versus the total shown on the platform, and the fact that sentiment analysis is
-a step they still have to do. When a platform they named has no template — US Amazon
-reviews, Glassdoor — say so directly rather than substituting a neighbour.
+Give the user: which platforms are covered by templates and which are not, the review
+volume actually collected versus the total shown on the platform, and the fact that
+sentiment analysis is a step they still have to do. When a platform they named has no
+preset template — US Amazon reviews, Glassdoor, Temu, TikTok Shop — say so directly
+rather than substituting a neighbour, and offer Cloud Agent as the custom cloud option.

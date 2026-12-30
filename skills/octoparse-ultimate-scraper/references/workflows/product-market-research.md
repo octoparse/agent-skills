@@ -7,7 +7,10 @@ bestseller ranks, assortment, price bands. 87 cloud templates collect e-commerce
 If the user already knows which products to watch, that is
 `competitor-price-monitoring.md` — the split is listing pages versus detail pages.
 
-Temu and TikTok Shop keyword search uses a separate API; see `../dataset-capability.md`.
+For marketplaces not covered by a cloud template (including Temu, TikTok Shop, or
+regional/niche stores), route to **Octoparse Cloud Agent** (`create_agent_data_task` for
+a one-off market snapshot, `create_agent_scraper` for recurring tracking — see
+`../cloud-agent.md`).
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
@@ -42,7 +45,7 @@ research — Best Sellers shows what moves, Most Wished For shows unmet demand.
 
 **1153 covers 21 marketplaces** through a `site` picker plus a dependent
 `confirm_your_site` field, and it is free. Read its `sourceTree` from
-`search_templates(id=1153)` — both levels resolve in that one call, so no
+`get_template(templateId=1153)` — both levels resolve in that one call, so no
 `input_required` round-trip is needed. One template usually replaces the whole country
 list below.
 
@@ -126,8 +129,8 @@ Running detail across a full listing result is the most common way to overspend 
 - Read bestseller rank as sales volume. Rank is ordinal; no template returns units sold.
 - Treat a keyword search as exhaustive. Results are what the site's search returned on
   that run, ranked by the site's own relevance, not a full catalogue.
-- Reach for a template for Temu or TikTok Shop — use `../dataset-capability.md`
-  with `collectionType="keywordSearch"`.
+- Force an unrelated template onto an uncovered marketplace (such as Temu or TikTok Shop)
+  — use **Octoparse Cloud Agent** (`../cloud-agent.md`) instead.
 
 ## Report
 

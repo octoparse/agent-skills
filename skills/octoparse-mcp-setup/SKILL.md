@@ -5,8 +5,9 @@ description: Connect and authorize the Octoparse MCP server. Use when Octoparse 
 
 # Octoparse MCP setup
 
-Gets `search_templates`, `execute_task`, `export_data` and the rest reachable. Once they
-respond, hand back to `octoparse-ultimate-scraper`.
+Gets `search_templates`, `get_template`, `create_template_scraper`, `create_agent_scraper`,
+`list_tasks`, `get_data` and the rest of Octoparse's 17 MCP tools reachable. Once they
+respond, hand back to `octoparse-ultimate-scraper` or `octoparse-task-manager`.
 
 ## Start here: is configuration even needed?
 
@@ -19,7 +20,7 @@ Check in this order:
 
 1. **Are the tools present at all?** If `mcp__octoparse__*` tools are absent, the server
    is not registered — go to [Register the server](#register-the-server).
-2. **Do they respond?** Call `search_tasks()`. Success means everything is working; say so
+2. **Do they respond?** Call `list_tasks(page=1, size=1)`. Success means everything is working; say so
    and stop.
 3. **Does it fail with 401 / 403 / an authorization prompt?** The server is registered but
    not authorized — go to [Authorize](#authorize).
@@ -82,7 +83,7 @@ Two methods. OAuth for interactive use, API key for headless.
 
 1. Run `/mcp` and select `octoparse`.
 2. Complete the browser login.
-3. Verify with `search_tasks()`.
+3. Verify with `list_tasks(page=1, size=1)`.
 
 Failure handling, in order:
 
@@ -103,7 +104,7 @@ Print the instructions, then wait.
 >    `octoparse` server entry, with your key as the value.
 > 3. Restart the client.
 
-Then verify with `search_tasks()` and report the result. A successful call is the only
+Then verify with `list_tasks(page=1, size=1)` and report the result. A successful call is the only
 confirmation needed — you never see the key itself.
 
 Two boundaries that hold regardless of what is asked:
@@ -141,9 +142,15 @@ in OpenClaw.
 
 If everything fails: check https://status.octoparse.com, then contact support@octoparse.com.
 
+> **No MCP support (SSH, CI pipelines, or terminal-only agents)?** For one-shot Cloud
+> Agent collection directly over Octoparse API v2 without MCP, see the companion CLI
+> repository [octoparse/octoparse-one-shot](https://github.com/octoparse/octoparse-one-shot).
+
 ## When it works
 
 Confirm which client and which auth method, then hand back:
 
 > Octoparse MCP is connected and authorized. You can now ask for the data you need —
-> `octoparse-ultimate-scraper` will pick the template and run it.
+> `octoparse-ultimate-scraper` handles templates, existing tasks, and Cloud Agent
+> collection, and `octoparse-task-manager` manages schedules, runs, diagnostics, and
+> exports.

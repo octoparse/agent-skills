@@ -85,9 +85,10 @@
     "should_trigger": true
   },
   {
-    "group": "positive-dataset-path",
-    "query": "Scrape Temu reviews for these product IDs.",
-    "should_trigger": true
+    "group": "positive-cloud-agent-fallback",
+    "query": "Scrape product prices and reviews from this niche B2B catalog URL once.",
+    "should_trigger": true,
+    "note": "Triggers ultimate-scraper which routes uncovered sites to Octoparse Cloud Agent."
   },
   {
     "group": "positive-generic-scrape",
@@ -103,13 +104,28 @@
     "group": "positive-gap-honesty",
     "query": "Set up Instagram brand monitoring.",
     "should_trigger": true,
-    "note": "Should trigger and then state that no Instagram template exists, rather than not triggering."
+    "note": "Should trigger and state plainly that no preset Instagram cloud template exists."
   },
   {
     "group": "positive-gap-honesty",
     "query": "I need lead generation templates for the Korean market.",
     "should_trigger": true,
-    "note": "Should trigger and then state that Korea has no lead-generation templates."
+    "note": "Should trigger and state that Korea has no preset lead-generation templates, offering Cloud Agent or Korean e-commerce/social templates."
+  },
+  {
+    "group": "positive-existing-task",
+    "query": "Re-run the task I built in Octoparse last week.",
+    "should_trigger": true
+  },
+  {
+    "group": "positive-existing-task",
+    "query": "Export whatever my saved scraper collected already.",
+    "should_trigger": true
+  },
+  {
+    "group": "positive-existing-task",
+    "query": "What tasks do I have in my Octoparse account?",
+    "should_trigger": true
   },
   {
     "group": "negative-mcp-setup",
@@ -134,24 +150,21 @@
     "should_trigger": false
   },
   {
-    "group": "negative-custom-scraper",
-    "query": "Build me a custom Scrapy spider with rotating proxies.",
+    "group": "negative-local-code-only",
+    "query": "Write a local Python Scrapy spider with rotating proxies in my repo.",
     "should_trigger": false,
-    "note": "Octoparse MCP runs preset templates only; it cannot author custom scraping logic."
+    "note": "User explicitly asked to author local Scrapy code, not run Octoparse."
   },
   {
-    "group": "positive-existing-task",
-    "query": "Re-run the task I built in Octoparse last week.",
-    "should_trigger": true
+    "group": "negative-task-manager-only",
+    "query": "Why did subtask 2 of my Octoparse cloud run stop? Inspect the screenshots and logs.",
+    "should_trigger": false,
+    "note": "Belongs to octoparse-task-manager."
   },
   {
-    "group": "positive-existing-task",
-    "query": "Export whatever my saved scraper collected already.",
-    "should_trigger": true
-  },
-  {
-    "group": "positive-existing-task",
-    "query": "What tasks do I have in my Octoparse account?",
-    "should_trigger": true
+    "group": "negative-single-page-web-fetch",
+    "query": "Read this blog post URL and summarize its main points for me.",
+    "should_trigger": false,
+    "note": "Single-page static reading belongs to standard web fetch, not Octoparse."
   }
 ]

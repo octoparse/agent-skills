@@ -7,19 +7,26 @@ Notes for maintainers. User-facing documentation lives in [README.md](README.md)
 ```
 ├── plugin.json / mcp.json              Agent Plugins 1.0.0 manifests
 ├── .claude-plugin/ + .mcp.json         Claude Code manifests
+├── gemini-extension.json               Gemini CLI extension manifest
+├── agents/AGENTS.md                    generated skill index (Codex/Gemini/Markdown agents)
 ├── skills/
 │   ├── octoparse-ultimate-scraper/
-│   │   ├── SKILL.md                    routing + execution contract
+│   │   ├── SKILL.md                    unified routing + template execution contract
 │   │   ├── references/
-│   │   │   ├── gotchas.md              execution traps
+│   │   │   ├── cloud-agent.md          Cloud Agent one-shot & reusable scraper + safety rules
+│   │   │   ├── gotchas.md              execution, billing, and catalog traps
 │   │   │   ├── chaining.md             when one template can feed another
-│   │   │   ├── dataset-capability.md   typed datasets (not templates)
 │   │   │   └── workflows/              9 need-shaped guides
 │   │   └── evals/                      behavioural + trigger cases
+│   ├── octoparse-task-manager/
+│   │   └── SKILL.md                    scheduling, run control, visual diagnostics, recovery & export
 │   └── octoparse-mcp-setup/
+│       ├── SKILL.md                    MCP connection & authorization
+│       └── references/clients.md       per-client config paths & quirks
 ├── data/catalog.json                   routing projection, generated
 ├── scripts/build_catalog.py            build · validate · candidates
 ├── scripts/check_evals.py              eval-set consistency
+├── scripts/sync_agents_md.py           generate & verify agents/AGENTS.md
 └── templates/<id>-<slug>/              optional per-template knowledge packs
 ```
 
@@ -60,6 +67,7 @@ Run it after any catalog rebuild or workflow edit.
 ```bash
 python3 scripts/build_catalog.py validate   # curated ids still resolve
 python3 scripts/check_evals.py              # eval sets stay wired to reality
+python3 scripts/sync_agents_md.py --check   # agents/AGENTS.md matches skill frontmatter
 claude plugin validate .                    # Claude Code manifest
 ```
 
@@ -118,8 +126,9 @@ Everything in `SKILL.md` and `references/gotchas.md` is an executable instructio
 agent will act on it literally. Two consequences:
 
 **Verify before documenting.** Behaviour inferred from API documentation has repeatedly
-turned out not to match the service. Check against a live call, and mark anything
-unverified as such (see the verification note at the end of `dataset-capability.md`).
+turned out not to match the service. Check against live calls, and mark anything
+documented from schemas-only as unverified (see the verification note at the end of
+`references/gotchas.md`).
 
 **Never document an API that does not exist yet.** Reserve the routing slot for a planned
 capability if useful, but leave its tool names and call sequence unwritten. An agent that
@@ -134,10 +143,12 @@ and does not have this constraint, so the two channels can silently diverge.
 
 Before merging anything user-visible:
 
-1. Bump `version` in **all four places** — `plugin.json`, `.claude-plugin/plugin.json`,
-   and both `metadata.version` and `plugins[0].version` in
-   `.claude-plugin/marketplace.json`. CI fails if they disagree, but nothing forces the
-   bump itself.
+1. Bump `version` in **all five places** — `plugin.json`, `.claude-plugin/plugin.json`,
+   both `metadata.version` and `plugins[0].version` in `.claude-plugin/marketplace.json`,
+   and `gemini-extension.json`. CI fails if they disagree, but nothing forces the bump
+   itself.
+2. If any skill frontmatter changed, run `python3 scripts/sync_agents_md.py` to keep
+   `agents/AGENTS.md` in sync.
 2. Add a `CHANGELOG.md` entry. Semantic versioning: MAJOR for a removed or renamed skill,
    MINOR for new behaviour, PATCH for corrections.
 3. Call out anything that changes the *advice* the agent gives, not just its plumbing.

@@ -30,9 +30,9 @@ candidate list.
 | 1626 <!-- id:1626 --> | LinkedIn Job Details Page Scraper | **STANDARD** | detail pass |
 | 2000 <!-- id:2000 --> | Craigslist Job Details Scraper | FREE | US classifieds |
 
-1542 and 1626 both have unusable slugs (`ffffff`, `eeeeeee`) — look them up by id.
-LinkedIn templates are the most fragile in the library; expect partial results and
-retries, and do not build a time-critical workflow on them.
+1542 and 1626 both have unusable slugs (`ffffff`, `eeeeeee`) — look them up with
+`get_template(templateId=...)`. LinkedIn templates are the most fragile in the library;
+expect partial results and retries, and do not build a time-critical workflow on them.
 
 ## Japan
 
@@ -105,7 +105,8 @@ Work, and the best free source for market-wide French hiring data.
 | 1949 <!-- id:1949 --> | Seek Listing Scraper (by URL) | Australia | FREE |
 | 2142 <!-- id:2142 --> | Seek Details Scraper (by URL) | Australia | FREE |
 
-Italy and Korea are not covered for jobs.
+Italy and Korea have no preset job templates — use **Octoparse Cloud Agent**
+(`../cloud-agent.md`) if the user names a specific local job board.
 
 ## Do not
 
@@ -113,8 +114,9 @@ Italy and Korea are not covered for jobs.
 - Run a detail template across a full listing result. Stepstone detail costs about twenty
   times listing per line; filter first.
 - Build a scheduled workflow on LinkedIn templates.
-- Offer Glassdoor outside Germany, or job coverage for Italy or Korea. Name the markets
-  that are covered instead.
+- Offer preset Glassdoor templates outside Germany, or preset job templates for Italy or
+  Korea. Name the template coverage gap honestly, and offer Cloud Agent only if the user
+  has a target public job board.
 - Read posting counts as headcount. A company may repost, cross-post, or advertise roles
   it never fills.
 

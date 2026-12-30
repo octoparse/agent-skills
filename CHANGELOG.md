@@ -4,6 +4,71 @@ Claude Code delivers updates only when the manifest `version` changes — pushin
 without bumping it has no effect, and `/plugin update` will report "already at the latest
 version". Every user-visible change therefore needs an entry and a bump.
 
+## 3.0.0 — 2026-12-30
+
+Major platform alignment with Octoparse's current 17-tool hosted MCP server, evolving the
+plugin into a clean, non-overlapping **3-skill suite** (`octoparse-ultimate-scraper`,
+`octoparse-task-manager`, `octoparse-mcp-setup`) covering maintained templates, zero-code
+Cloud Agent scraping, native cloud scheduling, visual diagnostics/self-healing, and
+5-format cloud exports.
+
+### Added
+
+- **Octoparse Cloud Agent workflow (`references/cloud-agent.md` inside
+  `octoparse-ultimate-scraper`)** — seamless fallback from 670+ maintained templates to
+  Octoparse's cloud AI agent: choosing between one-shot collection
+  (`create_agent_data_task`) and reusable Python scrapers (`create_agent_scraper`),
+  plan-first scope clarification, explicit **paid-proxy (`country`) traffic-fee consent**
+  protocol, cursor-based polling (`get_agent_progress`), multi-turn steering & failure
+  recovery (`send_agent_message` including `resume: true`), quiet-period honesty,
+  untrusted-data hygiene, mandatory partial-data recovery, and `cancel_agent_run`.
+- **`octoparse-task-manager` skill** — full post-creation task lifecycle: task inventory
+  by `kind` (`list_tasks`), inspecting scraper configs and time zones (`get_scraper`),
+  configuring `OneTime` and `Recurring` schedules, cloud settings, and Python scraper
+  inputs (`update_scraper`), run control (`start_cloud_run`, `stop_cloud_run`,
+  `list_cloud_runs`), visual diagnostics + Cloud Agent self-healing
+  (`list_cloud_run_subtasks` + `get_cloud_run_diagnostics` logs and page screenshots),
+  immediate read-only row previews, partial-data recovery, and 5-format async file export.
+- **Native 5-format cloud file export** — `get_data` covers both inline row inspection
+  (`offset` / `size`) and asynchronous full-file export (`Excel`, `CSV`, `JSON`, `XML`,
+  `HTML`) via `subscribeId`, with explicit security guidance around public `fileUrl` links.
+- **Multi-agent distribution & anti-drift tooling** — added `gemini-extension.json`,
+  generated `agents/AGENTS.md`, and `scripts/sync_agents_md.py` enforced in CI.
+
+### Changed
+
+- **Migrated every skill, reference, workflow guide, and eval to the current 17-tool MCP
+  contract:**
+  - `search_templates(id/slug)` split into `search_templates(query, limit)` +
+    `get_template(templateId | templateName)`.
+  - `execute_task` → `create_template_scraper` (documenting 24-hour `isReplayed`
+    idempotency).
+  - `search_tasks` → `list_tasks` (documenting `kind`, `taskIds`, `latestCloudRun`,
+    `cloudAgent`, and `Unexecuted` status).
+  - `get_task_status` → `list_cloud_runs` / `get_scraper` / `get_agent_progress`.
+  - `start_or_stop_task` → `start_cloud_run` + `stop_cloud_run`.
+  - `export_data` → `get_data` (`lotNo` optional, `offset`/`size`, native file export).
+- **Clear `web_fetch` boundary** — single-page static reading stays with standard web
+  fetch; Octoparse handles multi-page, structured, dynamic/anti-bot, and reusable jobs.
+- **Uncovered sites now route to Octoparse Cloud Agent** instead of stopping at a hard
+  "no" — while keeping strict honesty about preset template coverage gaps so agents never
+  silently substitute an unrelated template.
+- **Repeat monitoring now uses native cloud schedules** (`update_scraper`) in
+  `competitor-price-monitoring.md` and `serp-visibility.md`, while keeping monthly row
+  allowance sizing (and Free plan's 100-row Cloud Agent single-run cap) front and center.
+- Updated `octoparse-mcp-setup` verification calls to `list_tasks(page=1, size=1)`,
+  updated Cursor's tool count note from 11 to 17, and cross-linked
+  `octoparse/octoparse-one-shot` for non-MCP / CI environments.
+- Updated `README.md`, `CONTRIBUTING.md`, manifests (5 version locations), and evals.
+
+### Removed
+
+- **Removed the retired dataset capability** (`references/dataset-capability.md` and all
+  references to `describe_ecommerce_dataset`, `ecommerce_data_task`, and
+  `query_collected_reviews`, which are no longer part of the Octoparse MCP server).
+  Uncovered marketplaces such as Temu and TikTok Shop now route cleanly to Octoparse Cloud
+  Agent.
+
 ## 2.3.0 — 2026-08-12
 
 ### Added
