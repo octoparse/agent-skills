@@ -27,6 +27,7 @@ Notes for maintainers. User-facing documentation lives in [README.md](README.md)
 ├── scripts/build_catalog.py            build · validate · candidates
 ├── scripts/check_evals.py              eval-set consistency
 ├── scripts/sync_agents_md.py           generate & verify agents/AGENTS.md
+├── scripts/package_web_bundles.py      build dist/*.zip & web prompt for releases
 └── templates/<id>-<slug>/              optional per-template knowledge packs
 ```
 

@@ -43,18 +43,39 @@ These skills connect coding agents to the hosted Octoparse MCP server (`https://
 
 ## Quick start
 
-```bash
-npx skills add octoparse/agent-skills
-```
+Pick the path that matches your client.
 
-In Claude Code (installs all 3 skills and registers the MCP server together):
+### Coding agents
+
+**Claude Code (plugin installs all 3 skills and registers MCP together):**
 
 ```
 /plugin marketplace add octoparse/agent-skills
 /plugin install octoparse@octoparse-agent-skills
 ```
 
-Authorize with `/mcp` (OAuth 2.1), then describe the data you need:
+Then run `/mcp` and sign in to Octoparse via OAuth 2.1.
+
+**Cursor, Codex, Antigravity, Gemini CLI, VS Code, Windsurf, OpenClaw (70+ agents):**
+
+```bash
+npx skills add octoparse/agent-skills
+```
+
+`npx skills add` installs the skill files only. Connect `https://mcp.octoparse.com` in your client (or ask your agent to run `octoparse-mcp-setup`), then sign in via OAuth 2.1 or an `Authorization: Bearer` API key.
+
+### Web and mobile apps (ChatGPT, Gemini, Claude, Grok)
+
+Web and mobile apps do not run `npx skills add`. Connect the hosted MCP server directly with OAuth 2.1:
+
+- **ChatGPT (`chatgpt.com`):** Plugins, Add, Add custom MCP server, enter `https://mcp.octoparse.com`, authorize via OAuth.
+- **Gemini (`gemini.google.com` and mobile app):** Customize, Connectors, + Custom, Cloud MCP, enter `https://mcp.octoparse.com`, authorize via OAuth.
+- **Claude (`claude.ai` and Claude Desktop):** Settings, Connectors, Add Connector, enter `https://mcp.octoparse.com`, authorize via OAuth.
+- **Grok (`grok.com/connectors`):** Connect Apps, Add a custom connector, enter `https://mcp.octoparse.com`.
+
+Full per-client steps live at [docs.octoparse.com/en/mcp](https://docs.octoparse.com/en/mcp). To add the extra template routing, proxy consent, and diagnostic rules in web apps, download the pre-built skill `.zip` bundles (for Claude Skills) or `octoparse-web-instructions.md` (for Gemini Gems and ChatGPT or Claude Projects) from the [latest GitHub Release](https://github.com/octoparse/agent-skills/releases/latest).
+
+### Try asking
 
 > *Find dentists in Chicago with phone numbers and websites, and export them as CSV.*
 >

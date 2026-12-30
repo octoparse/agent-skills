@@ -17,3 +17,6 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/
+
+# Generated release bundles
+dist/
