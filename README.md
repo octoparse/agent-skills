@@ -29,29 +29,15 @@
 
 ---
 
-## Overview
-
-These skills connect coding agents to the hosted Octoparse MCP server (`https://mcp.octoparse.com`, Streamable HTTP, 17 tools, 300 requests per minute). No local CLI, browser runtime, Python or Node setup, or scraper SDK is required.
-
-- **Template Gallery (680+ templates across 8 languages).** Run maintained cloud templates for Google Maps, Amazon, LinkedIn, Indeed, Booking, TripAdvisor, Reddit, TikTok, YouTube, and regional directories including Gelbe Seiten, Pagesjaunes, Naver, Suumo, MercadoLibre, North Data, Pappers, and Hello Work.
-- **Octoparse Cloud Agent for uncovered sites.** Describe the target site, fields, and limits in plain language. Use **Quick Run** (`create_agent_data_task`) to collect a dataset once, or **Build & Run** (`create_agent_scraper`) to generate and launch a reusable Python scraper in Octoparse Cloud.
-- **Existing tasks from Octoparse Desktop.** List, re-run, schedule, diagnose, and export cloud-capable tasks you already built in Octoparse Desktop alongside Template Gallery and Cloud Agent tasks.
-- **Cloud schedules, diagnostics, and repair.** Set `OneTime` or `Recurring` schedules (Standard plan and above), update `agent_scraper` inputs, inspect subtask logs and page screenshots when a run returns 0 rows, and send error lines back to Cloud Agent so it repairs the scraper.
-- **Inline previews, partial recovery, and 5-format export.** Preview rows directly in chat, recover available rows after a failed or cancelled run, and export asynchronously to `Excel`, `CSV`, `JSON`, `XML`, or `HTML`.
-
----
-
 ## Quick start
 
-### Coding agents (Claude Code, Cursor, Codex, Antigravity, Gemini CLI, VS Code, OpenClaw)
+Install in one command across 70+ coding agents (Claude Code, Cursor, Codex, Antigravity, Gemini CLI, VS Code, Windsurf, OpenClaw):
 
 ```bash
 npx skills add octoparse/agent-skills
 ```
 
-Then ask your agent to connect Octoparse MCP (the bundled `octoparse-mcp-setup` skill walks through your client's config and OAuth 2.1 login for `https://mcp.octoparse.com`).
-
-In Claude Code, you can also install the plugin bundle (skills and MCP server in one step) under [Installation](#installation).
+Then ask your agent to connect Octoparse MCP. The bundled `octoparse-mcp-setup` skill sets up `https://mcp.octoparse.com` and OAuth 2.1 for your client. Claude Code users can also install the plugin bundle under [Installation](#installation).
 
 ### Web and mobile apps (ChatGPT, Gemini, Claude, Grok)
 
@@ -71,6 +57,18 @@ Full per-client steps live at [docs.octoparse.com/en/mcp](https://docs.octoparse
 > *Build a reusable scraper for this regional supplier directory and schedule it every Monday at 9am.*
 >
 > *My last cloud run returned 0 rows. Inspect the logs and page screenshots and fix it.*
+
+---
+
+## Overview
+
+These skills connect coding agents to the hosted Octoparse MCP server (`https://mcp.octoparse.com`, Streamable HTTP, 17 tools, 300 requests per minute). No local CLI, browser runtime, Python or Node setup, or scraper SDK is required.
+
+- **Template Gallery (680+ templates across 8 languages).** Run maintained cloud templates for Google Maps, Amazon, LinkedIn, Indeed, Booking, TripAdvisor, Reddit, TikTok, YouTube, and regional directories including Gelbe Seiten, Pagesjaunes, Naver, Suumo, MercadoLibre, North Data, Pappers, and Hello Work.
+- **Octoparse Cloud Agent for uncovered sites.** Describe the target site, fields, and limits in plain language. Use **Quick Run** (`create_agent_data_task`) to collect a dataset once, or **Build & Run** (`create_agent_scraper`) to generate and launch a reusable Python scraper in Octoparse Cloud.
+- **Existing tasks from Octoparse Desktop.** List, re-run, schedule, diagnose, and export cloud-capable tasks you already built in Octoparse Desktop alongside Template Gallery and Cloud Agent tasks.
+- **Cloud schedules, diagnostics, and repair.** Set `OneTime` or `Recurring` schedules (Standard plan and above), update `agent_scraper` inputs, inspect subtask logs and page screenshots when a run returns 0 rows, and send error lines back to Cloud Agent so it repairs the scraper.
+- **Inline previews, partial recovery, and 5-format export.** Preview rows directly in chat, recover available rows after a failed or cancelled run, and export asynchronously to `Excel`, `CSV`, `JSON`, `XML`, or `HTML`.
 
 ---
 
