@@ -6,9 +6,7 @@ templates collect e-commerce **detail** pages.
 If the user instead wants to discover what is selling in a category, that is
 `product-market-research.md` — the split is detail pages versus listing pages.
 
-For marketplaces not covered by a cloud template (including Temu or TikTok Shop, or
-niche/regional stores), use **Octoparse Cloud Agent** (`create_agent_scraper` for ongoing
-tracking, `create_agent_data_task` for a one-off check — see `../cloud-agent.md`).
+For marketplaces outside the Template Gallery (including Temu, TikTok Shop, or regional stores), use Octoparse Cloud Agent (`create_agent_scraper` for Build & Run recurring tracking, or `create_agent_data_task` for a Quick Run one-off check; see `../cloud-agent.md`).
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
@@ -88,25 +86,17 @@ already has ASINs.
 Korea's e-commerce coverage is the strongest part of its template set — 13 templates,
 against zero for lead generation. Reach for it confidently here.
 
-## Step 3 — Scheduled and repeat runs
+## Step 3. Scheduled and repeat runs
 
-Octoparse MCP supports **native cloud scheduling** via `update_scraper` (see
-`octoparse-task-manager`), as well as manual re-runs:
+Octoparse MCP supports cloud schedules via `update_scraper` (see `octoparse-task-manager`), as well as manual re-runs:
 
     start_cloud_run(taskId="<taskId>")
 
-Both scheduled and manual runs bill again at full rate and draw on the monthly row
-allowance each time. Do the row math before enabling a schedule: 500 products collected
-daily is 15,000 rows a month against a free allowance of 2,000, and even a single 500-row
-pass spends a quarter of it. On a free account a weekly cadence over a small set is
-realistic; a daily one is not. Size against rows first, price second.
+Scheduled cloud runs require a **Standard plan or higher** (not available on Free or Basic). On Free and Basic ($19/month), repeat monitoring uses manual `start_cloud_run` calls and counts toward the monthly row allowance (2,000 rows/month and 100 rows/run on Free; 10,000 rows/month on Basic), while pay-per-result templates at $2 per 1,000 rows or higher charge from credits. Size the run in rows and credits before committing to a cadence.
 
-Remember: a new schedule rule in `update_scraper` starts disabled until `state: "enabled"`
-is passed, and `times` use the account time zone (`timeZoneOffset` from `get_scraper`).
+New schedule rules in `update_scraper` start disabled until you pass `state: "enabled"`, and `times` run in the account time zone (`timeZoneOffset` from `get_scraper`).
 
-Re-running loses nothing: each run creates a new `lotNo`, and `list_cloud_runs(taskId)`
-lists the run history (and `list_tasks(keyword=...)` finds the scraper by `taskName`).
-Use a stable, descriptive `taskName` so the history stays readable.
+Re-running preserves prior lots. Each run creates a new `lotNo`, `list_cloud_runs(taskId)` lists the run history, and `list_tasks(keyword=...)` finds the scraper by `taskName`. Use a stable, descriptive `taskName`.
 
 ## Do not
 
@@ -118,11 +108,8 @@ Use a stable, descriptive `taskName` so the history stays readable.
   stock, seller, variant, and shipping fields.
 - Promise price history. Every template returns the price at collection time; history
   only exists if the user re-runs and stores the results themselves.
-- Force an unrelated template onto an uncovered marketplace (such as Temu, TikTok Shop,
-  or a niche storefront) — route to **Octoparse Cloud Agent** (`create_agent_scraper` /
-  `create_agent_data_task`) instead.
-- Enable a daily or high-frequency schedule without checking monthly row volume against
-  the user's allowance.
+- Force an unrelated template onto an uncovered marketplace (such as Temu, TikTok Shop, or a niche storefront). Route to Octoparse Cloud Agent (`../cloud-agent.md`) instead.
+- Promise scheduled cloud runs on Free or Basic, or enable a high-frequency schedule without checking row and credit spend.
 - Ignore the STANDARD gate on 2218, 97, 355, 99, 113, 1377, 1410, 315, and 804. Several
   are free per line, so the gate is invisible from the price column.
 

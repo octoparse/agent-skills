@@ -89,7 +89,4 @@ pass. The gap is routinely an order of magnitude — Stepstone bills roughly twe
 more per line for detail than for listing, and Kompass France and Idealista Italy show the
 same shape. Read both templates' live `pricing` before committing to a chain.
 
-If no downstream template fits the upstream site — or a custom two-stage workflow crosses
-sites that templates do not cover — use **Octoparse Cloud Agent** (`create_agent_scraper`
-or `create_agent_data_task`, see `references/cloud-agent.md`) rather than forcing an
-invalid chain.
+If no downstream template fits the upstream site, or if a custom two-stage workflow crosses sites that the Template Gallery does not cover, use Octoparse Cloud Agent (`create_agent_scraper` or `create_agent_data_task`, see `references/cloud-agent.md`) instead of forcing an invalid chain.

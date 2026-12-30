@@ -70,16 +70,11 @@ Consequences for cross-engine work:
 
 ## Repeat capture
 
-There is no built-in rank-tracking dashboard, but you can automate repeat SERP captures
-with **native cloud scheduling** (`update_scraper` — see `octoparse-task-manager`) or
-trigger manual runs on demand:
+Octoparse does not provide a rank-tracking dashboard, but you can automate repeat SERP captures with cloud schedules via `update_scraper` on Standard plans and above (see `octoparse-task-manager`), or run manual captures on any plan:
 
     start_cloud_run(taskId="<taskId>")
 
-Each run creates a new `lotNo`, bills again, and draws on the monthly row allowance. Size
-it before enabling a schedule: 20 keywords across 2 engines is roughly 200 rows a
-capture, so a weekly rhythm fits inside a free account's 2,000 a month and a daily one
-does not. Rows are the limit that bites first.
+Each run creates a new `lotNo` and draws on your monthly rows (2,000 rows/month and 100 rows/run on Free; 10,000 rows/month on Basic; unlimited on Standard and above) or pay-per-result credits. Size the run before setting a cadence: 20 keywords across 2 engines is roughly 200 rows per capture.
 
 ## Do not
 

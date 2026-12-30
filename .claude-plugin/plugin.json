@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "octoparse",
   "version": "3.0.0",
-  "description": "Everything an agent needs to use Octoparse. Collect web data via 670+ maintained templates, your existing Octoparse tasks, or the zero-code Octoparse Cloud Agent for any custom site — plus native cloud scheduling, visual screenshot diagnostics, self-healing, 5-format file export, and MCP setup in one install.",
+  "description": "Official Octoparse agent skills for the hosted MCP server. Collect structured web data through 680+ templates in the Template Gallery, existing Octoparse Desktop tasks, or Cloud Agent (Quick Run and Build & Run), plus cloud scheduling, log and screenshot diagnostics, 5-format exports, and MCP setup.",
   "author": {
     "name": "Octoparse",
     "url": "https://www.octoparse.com",

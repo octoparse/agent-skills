@@ -1,6 +1,6 @@
 {
   "name": "octoparse-agent-skills",
-  "description": "Official Octoparse Agent Skills — cloud web scraping via 670+ templates and zero-code Cloud Agent, task management, scheduling, visual diagnostics, and MCP setup.",
+  "description": "Official Octoparse agent skills for the Template Gallery (680+ templates), Cloud Agent (Quick Run and Build & Run), task management, schedules, diagnostics, and MCP setup.",
   "version": "3.0.0",
   "contextFileName": "agents/AGENTS.md"
 }

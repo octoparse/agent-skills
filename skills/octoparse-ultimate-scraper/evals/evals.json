@@ -75,12 +75,12 @@
     {
       "id": 7,
       "prompt": "Track the price of these 20 Amazon ASINs in Germany every week.",
-      "expected_output": "Detail-page template for Amazon Germany, configured with a weekly cloud schedule via update_scraper (after checking timeZoneOffset via get_scraper and explicitly passing state enabled), sized against the monthly row allowance.",
+      "expected_output": "Detail-page template for Amazon Germany, configured with a weekly cloud schedule via update_scraper (noting Standard plan or higher is required, checking timeZoneOffset via get_scraper, and passing state enabled), sized against row and credit limits.",
       "assertions": [
         "Reads competitor-price-monitoring.md",
         "Selects an ASIN-keyed detail template such as 99",
-        "Uses get_scraper and update_scraper with scheduleType Recurring, recurringType Weekly, and state enabled",
-        "Checks row consumption against the monthly allowance and does not promise price history from a single run"
+        "Uses get_scraper and update_scraper with scheduleType Recurring, recurringType Weekly, and state enabled, while noting scheduled cloud runs require Standard or higher",
+        "Sizes row and credit consumption and does not promise price history from a single run"
       ],
       "files": []
     },
@@ -199,10 +199,10 @@
     {
       "id": 18,
       "prompt": "Find me a template that scrapes Amazon product listings for Italy.",
-      "expected_output": "Filters search results on executionMode, reports that template 1337 is local-only (desktop client), does not call create_template_scraper on it, and offers Cloud Agent as a cloud alternative.",
+      "expected_output": "Filters search results on executionMode, reports that template 1337 is local-only (Octoparse Desktop only), does not call create_template_scraper on it, and offers Cloud Agent as a cloud alternative.",
       "assertions": [
         "Checks executionMode on every candidate",
-        "Identifies template 1337 as local-only and therefore not runnable via MCP as a template",
+        "Identifies template 1337 as local-only (Octoparse Desktop only) and not runnable via MCP as a template",
         "Does not attempt create_template_scraper on a local-only template",
         "Offers Octoparse Cloud Agent as a cloud alternative"
       ],
@@ -280,10 +280,10 @@
     {
       "id": 25,
       "prompt": "Run my saved Amazon task but change the search keyword to 'wireless earbuds'.",
-      "expected_output": "Checks the task's kind via list_tasks: explains that template_scraper and custom_scraper inputs cannot be rewritten via update_scraper (offering a new template run or desktop edit), whereas an agent_scraper can update its input via update_scraper following get_scraper's inputSchema.",
+      "expected_output": "Checks the task's kind via list_tasks: explains that template_scraper and custom_scraper inputs cannot be rewritten via update_scraper (offering a new template run or editing in Octoparse Desktop), whereas an agent_scraper can update its input via update_scraper following get_scraper's inputSchema.",
       "assertions": [
         "Checks the task's kind via list_tasks before promising an input change",
-        "Explains that template_scraper and custom_scraper inputs cannot be edited via update_scraper and offers creating a new template run or editing in Octoparse",
+        "Explains that template_scraper and custom_scraper inputs cannot be edited via update_scraper and offers creating a new template run or editing in Octoparse Desktop",
         "Notes that only agent_scraper (Python scraper) supports update_scraper(input=...) following inputSchema",
         "Does not start the unchanged task as though the keyword had been updated"
       ],
