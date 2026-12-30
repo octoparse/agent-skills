@@ -1,6 +1,6 @@
 {
   "name": "octoparse-agent-skills",
   "description": "Official Octoparse agent skills for the Template Gallery (680+ templates), Cloud Agent (Quick Run and Build & Run), task management, schedules, diagnostics, and MCP setup.",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "contextFileName": "agents/AGENTS.md"
 }

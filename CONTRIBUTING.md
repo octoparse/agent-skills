@@ -13,10 +13,11 @@ Notes for maintainers. User documentation lives in [README.md](README.md).
 │   ├── octoparse-ultimate-scraper/
 │   │   ├── SKILL.md                    unified routing and template execution contract
 │   │   └── references/
+│   │       ├── template-index.md       flat lookup of live cloud templates by platform
 │   │       ├── cloud-agent.md          Cloud Agent Quick Run and Build & Run guide
 │   │       ├── gotchas.md              execution, billing, and catalog traps
 │   │       ├── chaining.md             multi-template chaining rules
-│   │       └── workflows/              9 need-shaped domain guides
+│   │       └── workflows/              11 need-shaped domain guides
 │   ├── octoparse-task-manager/
 │   │   └── SKILL.md                    scheduling, run control, diagnostics, recovery, export
 │   └── octoparse-mcp-setup/
@@ -96,6 +97,6 @@ Before merging user-visible changes:
 
 ## Known limitations
 
-- **Curation rests largely on a snapshot.** 288 templates are recommended; roughly a dozen have been checked against the live service. The rest come from a 2026-07-24 export, and snapshot and service drift in both directions. `validate` proves an id exists in the snapshot, not that the live template is unchanged.
+- **Catalog snapshot versus live service.** `data/catalog.json` holds 666 live active cloud templates refreshed on 2026-12-30, with representative templates verified directly against live MCP `get_template` calls. Because the live Template Gallery updates continuously, always fetch live `inputSchema`, `apiEnabled`, `sourceTree`, and `pricing` from `get_template` at run time.
 - **Account tier and remaining balance cannot be queried via MCP.** Tier markings come from the snapshot and can drift in either direction. Monthly row and credit balances are not queryable, so run sizing relies on estimates.
 - **Behavioural evals do not run in CI.** `check_evals.py` checks static consistency only; live behavioural checks remain manual before a release.

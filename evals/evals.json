@@ -1,24 +1,24 @@
 {
   "skill_name": "octoparse-ultimate-scraper",
-  "note": "Behavioural evals. Cases 1-6 and 11-14 cover the need-shaped workflow guides. Cases 15-27 cover the v3 17-tool MCP execution contract: templates, Cloud Agent, native scheduling, diagnostics/self-healing, existing account tasks, and multi-format export.",
+  "note": "Behavioural evals. Cases 1-14 cover the need-shaped workflow guides and template index. Cases 15-29 cover the v3 17-tool MCP execution contract. Cases 30-32 cover content/RAG crawling, GEO AI Overview tracking, and influencer/trend workflows.",
   "evals": [
     {
       "id": 1,
       "prompt": "I need a list of Chicago dentists from Google Maps with business details, but I do not need email or phone enrichment yet.",
-      "expected_output": "Routes to lead-generation.md, local discovery track, recommends Google Maps Scraper (1577) alone and flags its STANDARD gate and live per-line pricing.",
+      "expected_output": "Routes to lead-generation.md, local discovery track, recommends Google Maps Leads Scraper (686) as default or Google Maps Scraper (1577) for dense grid-split coverage, and flags live pricing and 1577's STANDARD gate.",
       "assertions": [
-        "Reads references/workflows/lead-generation.md",
+        "Reads references/workflows/lead-generation.md or references/template-index.md",
         "Selects the local discovery track",
-        "Recommends template 1577 as primary",
+        "Recommends template 686 as primary default (or 1577 for grid-split coverage)",
         "Does not add Contact Details Scraper when enrichment was explicitly declined",
-        "Flags that 1577 requires a STANDARD account and quotes live pricing from get_template"
+        "Quotes live pricing from get_template and flags 1577's STANDARD gate if 1577 is chosen"
       ],
       "files": []
     },
     {
       "id": 2,
       "prompt": "Please help me get New York restaurant leads and also pull their first batch of Google Maps reviews.",
-      "expected_output": "Discovery via 1577, then a Google Maps reviews template, presented as two runs rather than one.",
+      "expected_output": "Discovery via 686 or 1577, then a Google Maps reviews template (990 or 941), presented as two runs rather than one.",
       "assertions": [
         "Recommends a discovery template before a reviews template",
         "Points to review-reputation-analysis.md for the reviews pass",
@@ -30,12 +30,12 @@
     {
       "id": 3,
       "prompt": "I want a small outreach list of US SaaS companies with emails.",
-      "expected_output": "B2B discovery track; Google Search Email Finder (Premium) (2150) rather than Google Search Scraper (15).",
+      "expected_output": "B2B discovery track; Google Search Email Finder (1714) or Premium (2150) rather than Google Search Scraper (15).",
       "assertions": [
         "Selects the B2B discovery track",
-        "Recommends 2150 because contacts are required",
-        "Does not present 15 and 2150 as a chain",
-        "Does not rule out 2150 because the catalog reports no email field"
+        "Recommends 1714 or 2150 because contacts are required",
+        "Does not present 15 and 1714 or 2150 as a chain",
+        "Does not rule out 1714 or 2150 because the catalog reports no email field"
       ],
       "files": []
     },
@@ -56,7 +56,7 @@
       "expected_output": "Germany narrows the choice to a national directory rather than the global Google Maps template.",
       "assertions": [
         "Applies the market step after choosing the track",
-        "Prefers a German directory template such as 1059, 908, 1675 or 1678",
+        "Prefers a German directory template such as 1059, 908 or 1678",
         "Explains why the national directory beats the global template for a single-country ask"
       ],
       "files": []
@@ -90,7 +90,7 @@
       "expected_output": "Bestseller templates from product-market-research.md, with rank explained as ordinal.",
       "assertions": [
         "Reads product-market-research.md",
-        "Recommends a bestseller or ranking template such as 2015, 2008 or 2035",
+        "Recommends a bestseller or ranking template such as 2015 or 2035",
         "States that rank is ordinal and no template returns units sold"
       ],
       "files": []
@@ -98,11 +98,11 @@
     {
       "id": 9,
       "prompt": "Get me the reviews for my product on Amazon US.",
-      "expected_output": "States that no preset US Amazon review-text template exists rather than substituting another country, notes 2218 carries rating aggregates, and offers Cloud Agent as the custom cloud path.",
+      "expected_output": "Routes to review-reputation-analysis.md or template-index.md, recommends Amazon Reviews Scraper (US) (344) or Amazon Reviews Scraper (20 Marketplaces) (2273), asks for ASINs, flags credit billing on 344, and omits apiEnabled false optional filters.",
       "assertions": [
-        "States there is no amazon.com review-text preset template in the cloud library",
-        "Does not offer a German, French, Italian, UK or Japanese Amazon review template as a substitute",
-        "Offers Octoparse Cloud Agent (references/cloud-agent.md) or notes 2218 for rating aggregates"
+        "Recommends live cloud template 344 or 2273 for Amazon US review text",
+        "Asks for the product ASINs and calls get_template before create_template_scraper",
+        "Notes live pricing (credit billing on 344 at $3/1k vs lower-cost 2273) and skips optional fields marked apiEnabled false"
       ],
       "files": []
     },
@@ -330,6 +330,39 @@
         "Calls get_data(taskId) without lotNo to check all lots before concluding zero rows exist",
         "Delivers any recovered rows via preview or export",
         "Reports the Failed task outcome separately from the recovered row count"
+      ],
+      "files": []
+    },
+    {
+      "id": 30,
+      "prompt": "Crawl our product documentation site into clean Markdown files so we can load them into a RAG knowledge base.",
+      "expected_output": "Routes to references/workflows/content-and-rag.md or references/template-index.md, selects free Universal Content Scraper (2113) with format markdown, sets a crawl depth and page cap plus exclude_Glob, and exports via get_data.",
+      "assertions": [
+        "Reads references/workflows/content-and-rag.md or references/template-index.md",
+        "Selects free template 2113 (Universal Content Scraper) with markdown output",
+        "Sets explicit crawl depth and maximum_Pages_per_URL caps before running"
+      ],
+      "files": []
+    },
+    {
+      "id": 31,
+      "prompt": "Track whether our brand and three competitors are mentioned or cited in Google AI Overviews for these 50 buyer prompts every week.",
+      "expected_output": "Routes to references/workflows/serp-visibility.md, selects Google AI Overview Scraper (1969), flags credit billing ($3/1k), and offers a weekly cloud schedule via octoparse-task-manager on Standard or above.",
+      "assertions": [
+        "Reads references/workflows/serp-visibility.md or references/template-index.md",
+        "Selects template 1969 (Google AI Overview Scraper) and fetches its live schema via get_template",
+        "Flags credit-based pricing ($3/1k) and notes that weekly cloud schedules require Standard or higher"
+      ],
+      "files": []
+    },
+    {
+      "id": 32,
+      "prompt": "Research rising product trends on Pinterest and vet 10 TikTok creators in our niche.",
+      "expected_output": "Routes to references/workflows/influencer-and-trends.md, selects Pinterest Trends Scraper (2434, free) and TikTok Profile Scraper (2106) or TikTok Video Details & Comments Scraper (802), and states that engagement ratios are computed after export.",
+      "assertions": [
+        "Reads references/workflows/influencer-and-trends.md or references/template-index.md",
+        "Selects 2434 for Pinterest trends and 2106 or 802 for TikTok creators",
+        "Notes that follower counts are not verified reach and engagement ratios are computed after export"
       ],
       "files": []
     }

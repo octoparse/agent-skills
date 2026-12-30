@@ -36,6 +36,10 @@ Live `inputSchema[].field` keys are generated from field labels and match no off
 
 Always build `parameters` from a fresh `get_template(templateId=...)` response, never from memory or another template.
 
+### `apiEnabled: false` fields cannot be passed via MCP
+
+`get_template` returns `apiEnabled` on each `inputSchema` entry (along with `status`, `versionPricings`, and `resources` links). Optional UI controls marked `apiEnabled: false` (such as `use_Proxy_for_Blocked_Pages` on template 1386 or `start_Date` on template 344) cannot be set through API or MCP calls. Omit them from `parameters` and let the template use its default behavior.
+
 ### `parameters` is a JSON string, not an object
 
     parameters="{\"keywords\":[\"wireless earbuds\"],\"number_of_Pages_to_Scrape\":\"1\"}"
@@ -135,7 +139,7 @@ Tasks built in Octoparse Desktop do not count toward monthly rows. Only collecte
 - **Lower-priced pay-per-result templates (under $2 per 1,000 rows)** draw from monthly rows on Free and Basic. Standard and above include 10,000 rows/month for these templates, with overflow charged from credits (20% discount on Professional).
 - **Cloud Agent Build & Run (`create_agent_scraper`)** uses the one-time trial allowance or credits only while building the scraper; subsequent runs of the saved scraper use no AI credits.
 - **Cloud Agent Quick Run (`create_agent_data_task`)** uses the trial allowance, then credits on ongoing runs, and counts collected rows toward Free or Basic monthly rows.
-- **Remaining balance is not queryable via MCP.** Size runs proactively in rows before starting, confirm result limits on list-shaped tasks, and validate multi-template chains on a small sample first because a failed downstream step does not refund upstream rows.
+- **Remaining balance is not queryable via MCP.** Size runs proactively in rows before starting, confirm explicitly before runs estimated over 500 rows, over 100 rows on Free, or over $5 in credits (and require explicit confirmation over $20), and validate multi-template chains on a small sample first because a failed downstream step does not refund upstream rows.
 
 ### Three independent limits
 
@@ -188,12 +192,12 @@ Look these up with `get_template(templateId=...)`, never by name:
     1542  ffffff        🔥 LinkedIn Job Scraper
     1626  eeeeeee       LinkedIn Job Details Page Scraper
     1737  1737          Expedia Japan Flight Scraper            (LOCAL)
-    1746  dddddddd      LinkedIn Job Scraper                    (LOCAL)
+    1746  dddddddd      LinkedIn Job Scraper (Login Required)
     1749  1749          Stanby Jobs Scraper
     1753  1753          CHINTAI Real Estate Listing Scraper
     1764  1764          エン派遣 Recruitment Information          (LOCAL)
     1768  1768          Hanmoto Book Infomation Scraper
-    1773  cccccc        LinkedIn Posts Scraper                  (LOCAL)
+    1773  cccccc        LinkedIn Posts Scraper
     1776  1776          KyujinBox Jobs Infomation
     1784  bbbbbbbbbbbb  LinkedIn Español Empleo Scraper         (LOCAL)
     1852  1852          AutoReserve Restaurant Listing Scraper  (LOCAL)
@@ -241,11 +245,9 @@ Narrow queries can miss exact matches. Querying "extract email addresses and pho
 
 `data/catalog.json` is built from an upstream snapshot while the MCP server updates independently. When `get_template(templateId=...)` returns nothing, tell the user that template is not callable via MCP and offer Cloud Agent instead of silently substituting another template. When semantic search returns a newer id absent from the catalog, trust the live service.
 
-### `outputSchema` under-reports returned columns
+### `outputSchema` can be incomplete or `null`
 
-Verified on `contact-details-scraper` (1386): its live `outputSchema` listed 4 fields, while the run returned 18 columns (`start_URL`, `domain`, `depth`, `referrer_URL`, `current_URL`, `emails`, `phones`, `uncertain_Phones`, `twitter`, `youTube`, `facebook`, `linkedIn`, `instagram`, `tiktok`, `pinterest`, `snapchat`, `threads`, `telegram`, `github`, `errorMassage`). `outputSchema` is also often `null`. Treat it as a hint and read authoritative column names from the first row of `get_data`.
-
-Output field names are also camel-cased compared to offline listings (and `errorMassage` is misspelled in the product). Read upstream column names off the actual `get_data` row before chaining.
+Live `outputSchema` coverage has improved on newer templates (for example, `contact-details-scraper` 1386 now lists 31 fields in `outputSchema`), but older templates can still return `null` or partial field lists, and live exported column names can differ in casing (such as misspelled `errorMassage`). Treat `outputSchema` as a hint and read authoritative column names from the first row of `get_data` before chaining.
 
 ### Country site selection does not guarantee local currency
 
@@ -261,6 +263,6 @@ The Amazon scraper returned `current_progress` containing raw padded HTML larger
 
 ## Verification status
 
-Template runtime quirks above (slug mismatches, `sourceTree` nesting, `outputSchema` under-reporting, local-only templates in search results, `amazon.de` USD currency drift, and `current_progress` HTML bloat) were verified against live Octoparse MCP runs.
+Template runtime quirks above (slug mismatches, `sourceTree` nesting, `apiEnabled: false` input flags, `versionPricings`, `outputSchema` behavior, local-only templates in search results, `amazon.de` USD currency drift, and `current_progress` HTML bloat) were verified against live Octoparse MCP responses (`list_tasks`, `search_templates`, and `get_template` across templates 1386, 686, 2113, 1409, 1969, 344, 2307, 2377, and 2434 on 2026-12-30).
 
-The 17-tool v3 MCP contract (`get_template`, `create_template_scraper` 24-hour idempotency, `list_tasks`, `get_data` async file exports, Cloud Agent Quick Run and Build & Run, `get_scraper` / `update_scraper` schedules, and `list_cloud_run_subtasks` / `get_cloud_run_diagnostics`) is aligned directly with the live MCP tool schemas and official Octoparse Docs (`docs.octoparse.com/en/mcp`). Run a live smoke pass with an authorized account before publishing major revisions.
+The 17-tool v3 MCP contract (`get_template`, `create_template_scraper` 24-hour idempotency, `list_tasks`, `get_data` async file exports, Cloud Agent Quick Run and Build & Run, `get_scraper` / `update_scraper` schedules, and `list_cloud_run_subtasks` / `get_cloud_run_diagnostics`) is aligned directly with the live MCP tool schemas and official Octoparse Docs (`docs.octoparse.com/en/mcp`).

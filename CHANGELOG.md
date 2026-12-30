@@ -4,6 +4,30 @@ Claude Code delivers updates only when the manifest `version` changes. Pushing c
 without bumping it has no effect, and `/plugin update` reports "already at the latest
 version". Every user-visible change needs a changelog entry and a version bump.
 
+## 3.1.0 (2026-12-30)
+
+Rebuilds the curated template catalog and workflow guides against the live December 2026 Octoparse Template Gallery (666 active cloud templates), adds a flat platform lookup index and two new modern workflow guides, and updates runtime guidance from live MCP `get_template` verification.
+
+### Added
+
+- **Flat platform quick-lookup index (`references/template-index.md`).** Lets agents resolve common single-platform requests (Google Maps, Google Search/AI Overviews, Amazon, eBay, Walmart, Etsy, YouTube, TikTok, X, Reddit, Pinterest, LinkedIn, Indeed, Glassdoor, Booking, Airbnb, Zillow, Universal Content Scraper, and regional directories) in one read before opening a deeper workflow guide.
+- **Content, articles, and RAG workflow (`references/workflows/content-and-rag.md`).** Covers free `Universal Content Scraper` (`2113`, Markdown/JSON/CSV/TXT site crawler), free `Smart Article Scraper` (`1409`, sitemap and recency filters), and end-to-end recipes for RAG ingestion, scheduled news feeds, and deep research briefs.
+- **Influencer vetting and trend research workflow (`references/workflows/influencer-and-trends.md`).** Covers TikTok, YouTube (including Shorts and spoken transcripts), X, Reddit, Pinterest Trends (`2434`), Amazon Best Sellers, Xiaohongshu, and Hwahae with creator-vetting and trend-scan recipes.
+- **GEO and AI search visibility recipes (`references/workflows/serp-visibility.md`).** Adds `Google AI Overview Scraper` (`1969`) and `Google AI Mode Scraper` (`1901`) for brand mention, rank, and citation tracking, plus a weekly scheduled GEO monitor recipe.
+- **Quantified confirmation thresholds and live `get_template` schema rules.** Documents explicit confirmation thresholds (over 500 rows, over 100 rows on Free, or over $5 in credits; mandatory confirmation over $20) and `apiEnabled: false` input fields that cannot be set via MCP.
+
+### Changed
+
+- **Refreshed `data/catalog.json` to 666 live active cloud templates (2026-12-30)** and extended `scripts/build_catalog.py validate` to check both `references/template-index.md` and all 11 workflow guides (474 verified template references, 0 broken ids).
+- **Purged 23 retired or private template references across all 9 existing workflow guides** and updated stale platform coverage claims:
+  - **Amazon US reviews** are now covered in cloud via `Amazon Reviews Scraper (US)` (`344`) and `Amazon Reviews Scraper (20 Marketplaces)` (`2273`).
+  - **Google Maps** now defaults to lower-cost multi-keyword `Google Maps Leads Scraper` (`686`) alongside grid-split `1577`, plus `459` (Japan).
+  - **eBay, Walmart, and Etsy** replaced retired per-country eBay templates with live global `eBay Product Scraper` (`2377`), `eBay Store Scraper` (`319`), `Walmart Data Extractor` (`2320`), `Etsy Product Scraper` (`2427`), and `Etsy Shop Products Scraper` (`2354`).
+  - **Jobs** added global `🔥 Indeed Job Scraper` (`1107`), `JP Indeed` (`531`), global `Glassdoor Job Scraper` (`2307`), and cloud-capable `LinkedIn Job Scraper (Login Required)` (`1746`).
+  - **Travel and property** added global `Booking.com Hotel Listing Scraper` (`219`), `Booking Japan` (`1015`), `Airbnb Scraper (by Keyword)` (`1282`), `Zillow Listing Scraper (by URL)` (`766`), `Realtor Scraper` (`1684`), and `Suumo Apartments Listings Scraper` (`1196`).
+  - **Social and B2B** added `Google Search Email Finder` (`1714`), `Pagesjaunes` (`1375`), `Yellow Pages` (`7`), `Hot Pepper Beauty` (`560`), `YouTube Search` (`2411`), `YouTube Shorts` (`2408`), `YouTube Details & Comments` (`2403`), `Reddit User` (`2494`), `Naver Blog Content` (`2144`), and `LinkedIn Posts` (`1773`).
+- **Updated behavioural and trigger evals (`evals/evals.json`, `evals/trigger-evals.json`)** for Amazon US reviews, Google Maps `686`, RAG Markdown crawling, GEO AI Overview tracking, and influencer/trend workflows.
+
 ## 3.0.0 (2026-12-30)
 
 Aligns the repository with the 17-tool hosted Octoparse MCP server (`https://mcp.octoparse.com`), official Octoparse Docs (`docs.octoparse.com/en/mcp`), and brand terminology. Organizes the plugin into 3 non-overlapping skills: `octoparse-ultimate-scraper`, `octoparse-task-manager`, and `octoparse-mcp-setup`.

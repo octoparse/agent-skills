@@ -1,6 +1,6 @@
 # Competitor and price monitoring
 
-Watching products the user already tracks: price, stock, ratings, and seller. 50 cloud templates collect e-commerce detail pages.
+Watching products the user already tracks: price, stock, ratings, and seller. Cloud detail templates cover major global and regional marketplaces.
 
 If the user wants to discover what sells in a category instead, use `product-market-research.md`. Price monitoring uses detail pages; market research uses listing pages.
 
@@ -16,7 +16,7 @@ Detail templates require product identifiers, and the accepted form varies. Ask 
 |---|---|
 | ASINs | an ASIN template such as 355 (JP) or 99 (DE) |
 | Product URLs | a "by URL" detail template |
-| Search keywords | a keyword-driven detail template such as 1931 (eBay), or run a listing pass first |
+| Search keywords | a keyword-driven template such as 2377 (eBay) or 2280 (Amazon), or run a listing pass first |
 
 If the user has only a category or brand, run a listing template from `product-market-research.md` first, then pass its product URLs into a detail template.
 
@@ -44,12 +44,13 @@ The ASIN variants (355, 99) cost less per line than URL-based detail templates. 
 
 ### Other marketplaces
 
-| id | Template | Market | Acct |
+| id | Template | Market | Pricing / Acct |
 |---|---|---|---|
-| 933 <!-- id:933 --> | eBay Product Scraper (US) | US | FREE |
-| 204 <!-- id:204 --> | eBay UK Product Scraper | UK | FREE |
-| 749 <!-- id:749 --> | eBay Product Details Scraper | Germany | **STANDARD** |
-| 761 <!-- id:761 --> | eBay Produits Détails Scraper | France | FREE |
+| 2377 <!-- id:2377 --> | eBay Product Scraper | global | $0.5/1k (30 fields) |
+| 319 <!-- id:319 --> | eBay Store Scraper | US/EN | $0.05/1k |
+| 2320 <!-- id:2320 --> | Walmart Data Extractor | global | $1/1k |
+| 2427 <!-- id:2427 --> | Etsy Product Scraper（by keywords） | global | $0.1/1k |
+| 2354 <!-- id:2354 --> | Etsy Shop Products Scraper | US/EN | $0.27/1k |
 | 1377 <!-- id:1377 --> | Google Shopping Price Monitor (by URL) | US/EN | **STANDARD** |
 | 1410 <!-- id:1410 --> | Google Shopping Product Scraper | US/EN | **STANDARD** |
 | 1058 <!-- id:1058 --> | Target Product Details Scraper | US | FREE |
@@ -70,7 +71,18 @@ The ASIN variants (355, 99) cost less per line than URL-based detail templates. 
 | 2093 <!-- id:2093 --> | Auction Product Info Scraper | Korea | FREE |
 | 2148 <!-- id:2148 --> | Gmarket product information scraper | Korea | FREE |
 
+2377 (`eBay Product Scraper`) replaces older per-country eBay detail templates with a single global template covering price, stock, sold count, and seller details across 30 fields. Use 319 (`eBay Store Scraper`) when monitoring a competitor's full storefront.
+
 Korea has 13 e-commerce templates, making e-commerce its strongest area in the Template Gallery.
+
+## End-to-end recipe: weekly competitor price watch
+
+**When:** The user has a list of competitor ASINs or product URLs and wants recurring price and stock snapshots.
+
+1. Match the marketplace and input key (for example `99` for Amazon DE ASINs, `2218` for multi-country Amazon, `2377` for eBay, or `2320` for Walmart).
+2. Fetch the live schema via `get_template(templateId=...)` and run a small test pass on 3 to 5 items first to verify currency, stock fields, and row cost.
+3. Run the full watchlist with a descriptive `taskName`.
+4. On Standard plans and above, call `get_scraper(taskId)` to read `timeZoneOffset`, then attach a recurring schedule via `octoparse-task-manager` (`update_scraper` with `state: "enabled"`).
 
 ## Step 3. Scheduled and repeat runs
 

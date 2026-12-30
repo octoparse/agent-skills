@@ -1,31 +1,49 @@
-# Search visibility
+# Search and GEO visibility
 
-25 cloud templates capture search engine result pages. Use this guide when the user wants to inspect what a search engine returns for a brand, competitor, or keyword set.
+Cloud templates capture organic search engine result pages and Google AI search outputs (AI Overviews and AI Mode). Use this guide when the user wants to inspect what a search engine or AI answer displays for a brand, competitor, or prompt set.
 
-**Scope: search results, not SEO metrics.** These templates capture what an engine displays for a query. Backlinks, domain authority, keyword volume, CPC, traffic estimates, and rank history require a dedicated SEO tool. When a user asks for those metrics, state the boundary plainly and point to an SEO platform instead of substituting SERP rows.
+**Scope: live SERP and AI answer visibility, not third-party SEO metrics.** These templates capture what an engine displays for a query or prompt. Backlinks, domain authority, keyword search volume, CPC, traffic estimates, and historical rank charts require a dedicated SEO tool. When a user asks for those metrics, state the boundary plainly and point to an SEO platform instead of substituting SERP rows.
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
-## Step 1. Pick the search engine
+## Step 1. Pick organic SERP or GEO (AI search)
 
-Engine choice follows the target market. Naver leads in Korea and Yahoo holds significant share in Japan.
-
-| Market | Engine and template |
+| The user wants | Template |
 |---|---|
-| Global and most Western markets | Google (15) |
-| Korea | Naver (1381), then Google |
-| Japan | Yahoo! Japan (1734), then Google |
-| France | Google, plus Qwant (1488) for public-sector context |
-| Privacy-focused segments | DuckDuckGo (1040), Startpage (1479), Ecosia (1091) |
-| China | Baidu (1469) |
+| Track brand mentions, citations, and competitor share in Google AI Overviews (GEO) | `1969` (`Google AI Overview Scraper`) |
+| Capture answers and citations in Google AI Mode | `1901` (`Google AI Mode Scraper`) |
+| Full organic Google SERP (35 fields: rank, snippets, sitelinks) | `15` (`Google Search Scraper`) |
+| Fast top-5 Google presence check | `652` (`Google SERP scraper (Top 5 results)`) |
+| Korea search visibility | `1381` (`Naver Search Scraper`), then `15` |
+| Japan search visibility | `1734` (`Yahoo! Japan Searching Scraper`), then `15` |
+| France public-sector or privacy engines | `1488` (`Qwant Scraper`), `1040` (`DuckDuckGo`), `1479` (`Startpage`), `1091` (`Ecosia`) |
+| China search visibility | `1469` (`Baidu Scraper`) |
 
-## Templates
+## GEO and AI search visibility
 
-| id | Template | Engine | Market | Acct | Fields |
+| id | Template | Engine | Pricing | Key capabilities |
+|---|---|---|---|---|
+| 1969 <!-- id:1969 --> | Google AI Overview Scraper | Google AI Overview | $3/1k (credits) | Accepts `prompts`, `target_brand`, `competitors`, `target_Market`, `brand_aliases`, and `official_domains`; outputs brand mention flags, rank, and cited URLs |
+| 1901 <!-- id:1901 --> | Google AI Mode Scraper | Google AI Mode | $5/1k (credits) | Captures full Google AI Mode responses and citations per prompt |
+
+Both `1969` and `1901` are priced at $2 per 1,000 rows or higher, so they draw from account credits rather than Free or Basic monthly rows. Confirm prompt count and estimated credit spend before launching large batches.
+
+### Recipe: weekly GEO brand visibility monitor
+
+**When:** The user wants to measure how often their brand and competitors appear or get cited in Google AI Overviews across a list of buyer prompts.
+
+1. Fetch the live schema via `get_template(templateId=1969)`.
+2. Run `1969` (`Google AI Overview Scraper`) with the prompt list, `target_brand`, `competitors`, `brand_aliases`, `official_domains`, and `target_Market`.
+3. Optionally pair with `15` (`Google Search Scraper`) on the same prompts to compare organic rank against AI Overview citation share.
+4. On Standard plans and above, attach a weekly cloud schedule via `octoparse-task-manager` (`update_scraper` with `state: "enabled"`).
+
+## Organic search templates
+
+| id | Template | Engine | Market | Pricing / Acct | Fields |
 |---|---|---|---|---|---|
-| 15 <!-- id:15 --> | Google Search Scraper | Google | global | FREE | 35 |
+| 15 <!-- id:15 --> | Google Search Scraper | Google | global | $0.75/1k | 35 |
 | 652 <!-- id:652 --> | Google SERP scraper (Top 5 results) | Google | global | FREE | 2 |
-| 1901 <!-- id:1901 --> | Google AI Mode Scraper | Google | global | FREE | 7 |
+| 1370 <!-- id:1370 --> | Google News Scraper | Google News | global | $0.3/1k | n/a |
 | 2167 <!-- id:2167 --> | Google Image Scraper | Google | global | FREE | 9 |
 | 1734 <!-- id:1734 --> | Yahoo! Japan Searching Scraper | Yahoo | Japan | FREE | 13 |
 | 1381 <!-- id:1381 --> | Naver Search Scraper | Naver | Korea | FREE | 7 |
@@ -43,7 +61,6 @@ Engine choice follows the target market. Naver leads in Korea and Yahoo holds si
 | 1490 <!-- id:1490 --> | Dogpile Scraper | Dogpile | US | FREE | 5 |
 | 1492 <!-- id:1492 --> | OneSearch Scraper | OneSearch | US | FREE | 4 |
 | 1493 <!-- id:1493 --> | Search Engine Aggregator | multiple | global | **STANDARD** | 5 |
-| 1747 <!-- id:1747 --> | Google News Scraper (by URL) | Google News | global | FREE | 8 |
 
 ## Field-depth differences
 
@@ -69,7 +86,7 @@ Each run creates a new `lotNo` and draws on monthly rows (2,000 rows/month and 1
 - Compare rich snippets across engines. Only Google's template returns them.
 - Treat a single run as a stable ranking. SERPs vary by personalization, location, and time.
 - Assume Google is the right engine for Korea or Japan without asking.
-- Use 2150 (`Google Search Email Finder`) here. It belongs in `lead-generation.md`.
+- Use 1714 or 2150 (`Google Search Email Finder`) here. They belong in `lead-generation.md`.
 
 ## Report
 

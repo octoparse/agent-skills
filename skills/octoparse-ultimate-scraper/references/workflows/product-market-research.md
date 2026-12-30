@@ -1,6 +1,6 @@
 # Product and market research
 
-Finding out what exists and what sells in a category: listings, search results, bestseller ranks, assortment, and price bands. 87 cloud templates collect e-commerce listing and search pages.
+Finding out what exists and what sells in a category: listings, search results, bestseller ranks, assortment, and price bands. Cloud listing templates cover Amazon, eBay, Walmart, Etsy, and regional marketplaces across 8 languages.
 
 If the user already knows which products to watch, use `competitor-price-monitoring.md`. Market research uses listing pages; price monitoring uses detail pages.
 
@@ -23,23 +23,21 @@ Bestseller templates answer demand questions. Keyword templates answer assortmen
 | id | Template | Market | Acct |
 |---|---|---|---|
 | 2015 <!-- id:2015 --> | Amazon Best Sellers Scraper | global | FREE |
-| 2008 <!-- id:2008 --> | Amazon Best Sellers Scraper (by Category) | global | FREE |
-| 2009 <!-- id:2009 --> | Amazon Most Wished For Scraper (by Category) | global | FREE |
-| 2011 <!-- id:2011 --> | Amazon Most Gifted Scraper (by category) | global | FREE |
 | 1061 <!-- id:1061 --> | Amazon Kindle Rankings Scraper | Japan | **STANDARD** |
 | 2035 <!-- id:2035 --> | Hwahae Category Trending Ranking Scraper | Korea | FREE |
 
-All four global Amazon ranking templates are free. Best Sellers shows what moves; Most Wished For shows unmet demand.
+2015 (`Amazon Best Sellers Scraper`) is the default free choice for category demand across global Amazon marketplaces.
 
 ## Keyword and category search
 
 ### Amazon
 
-1153 covers 21 marketplaces through a `site` picker and a dependent `confirm_your_site` field, and it is free. Read its `sourceTree` from `get_template(templateId=1153)` to resolve both levels in one call without an `input_required` round-trip. Check 1153 before reaching for a single-country template below.
+1153 covers 21 marketplaces through a `site` picker and a dependent `confirm_your_site` field, and it is free. Read its `sourceTree` from `get_template(templateId=1153)` to resolve both levels in one call without an `input_required` round-trip. 2280 (`Amazon Search Scraper`) is an alternative global keyword template ($0.3/1k). Check 1153 and 2280 before reaching for a single-country template below.
 
-| id | Template | Market | Acct |
+| id | Template | Market | Pricing / Acct |
 |---|---|---|---|
 | 1153 <!-- id:1153 --> | Amazon Scraper | **21 marketplaces** | FREE |
+| 2280 <!-- id:2280 --> | Amazon Search Scraper | global | $0.3/1k |
 | 1117 <!-- id:1117 --> | Amazon Japan Product Scraper | Japan | **STANDARD** |
 | 98 <!-- id:98 --> | Amazon Product Scraper | Germany | **STANDARD** |
 | 112 <!-- id:112 --> | Amazon Product Listing Scraper | Spain | **STANDARD** |
@@ -49,11 +47,14 @@ All four global Amazon ranking templates are free. Best Sellers shows what moves
 
 ### Marketplaces and retailers by market
 
-| id | Template | Market | Acct |
+| id | Template | Market | Pricing / Acct |
 |---|---|---|---|
+| 2377 <!-- id:2377 --> | eBay Product Scraper | global | $0.5/1k |
+| 319 <!-- id:319 --> | eBay Store Scraper | US/EN | $0.05/1k |
 | 1063 <!-- id:1063 --> | eBay Listing Page Scraper (by keyword) | US/EN | FREE |
-| 1383 <!-- id:1383 --> | eBay Product Listing Scraper | Italy | FREE |
-| 748 <!-- id:748 --> | eBay Product Listing Scraper | Germany | **STANDARD** |
+| 2320 <!-- id:2320 --> | Walmart Data Extractor | global | $1/1k |
+| 2427 <!-- id:2427 --> | Etsy Product Scraper（by keywords） | global | $0.1/1k |
+| 2354 <!-- id:2354 --> | Etsy Shop Products Scraper | US/EN | $0.27/1k |
 | 804 <!-- id:804 --> | AliExpress Scraper | global | **STANDARD** |
 | 1855 <!-- id:1855 --> | DHgate Listing Scraper | global | **STANDARD** |
 | 822 <!-- id:822 --> | Shein Scraper (Product Listing by Keyword) | global | **STANDARD** |

@@ -30,7 +30,9 @@ from typing import Any, Iterable
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_CATALOG = REPO_ROOT / "data" / "catalog.json"
-CURATION_DIR = REPO_ROOT / "skills" / "octoparse-ultimate-scraper" / "references" / "workflows"
+REFS_DIR = REPO_ROOT / "skills" / "octoparse-ultimate-scraper" / "references"
+CURATION_DIR = REFS_DIR / "workflows"
+TEMPLATE_INDEX = REFS_DIR / "template-index.md"
 
 # Output-field name fragments that signal a template yields contact data.
 # Matched case-insensitively against outputSchema property names.
@@ -253,6 +255,8 @@ def validate(catalog_path: pathlib.Path) -> int:
     by_id = {e["template_id"]: e for e in catalog["templates"]}
 
     workflow_files = sorted(CURATION_DIR.glob("*.md")) if CURATION_DIR.is_dir() else []
+    if TEMPLATE_INDEX.is_file():
+        workflow_files = [TEMPLATE_INDEX, *workflow_files]
     if not workflow_files:
         print("no workflow files to validate")
         return 0

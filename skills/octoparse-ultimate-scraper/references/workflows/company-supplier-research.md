@@ -55,10 +55,11 @@ Japan's industrial sourcing is covered by IPROS (2178 by company, 2184 by produc
 | 886 <!-- id:886 --> | GoodFirms Scraper (Software Directory) | global | **STANDARD** |
 | 887 <!-- id:887 --> | GoodFirms Scraper (Service Directory) | global | **STANDARD** |
 | 2006 <!-- id:2006 --> | LinkedIn Company Profile Scraper | global | **STANDARD** |
+| 1773 <!-- id:1773 --> | LinkedIn Posts Scraper | global | FREE |
 
 Clutch and GoodFirms return ratings and service categories that registries omit.
 
-2006 has an unusable slug (`aaaaaaaaa`); look it up with `get_template(templateId=2006)`. LinkedIn templates are fragile; expect partial results.
+2006 and 1773 have placeholder slugs (`aaaaaaaaa` and `cccccc`); look them up with `get_template(templateId=...)`. LinkedIn templates are fragile; expect partial results.
 
 ## Typical sequence
 

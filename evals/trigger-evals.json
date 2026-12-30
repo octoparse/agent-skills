@@ -162,9 +162,30 @@
     "note": "Belongs to octoparse-task-manager."
   },
   {
+    "group": "positive-content-rag",
+    "query": "Crawl this documentation site into Markdown so I can feed it into my RAG pipeline.",
+    "should_trigger": true
+  },
+  {
+    "group": "positive-geo-ai-overview",
+    "query": "Check if our brand is cited in Google AI Overviews across these 40 buyer prompts.",
+    "should_trigger": true
+  },
+  {
+    "group": "positive-influencer-trends",
+    "query": "Pull Pinterest Trends and vet these TikTok creator profiles for engagement.",
+    "should_trigger": true
+  },
+  {
     "group": "negative-single-page-web-fetch",
     "query": "Read this blog post URL and summarize its main points for me.",
     "should_trigger": false,
     "note": "Single-page static reading belongs to standard web fetch, not Octoparse."
+  },
+  {
+    "group": "negative-local-rag-code",
+    "query": "Write a Python LangChain chunking script for local Markdown files already on my disk.",
+    "should_trigger": false,
+    "note": "Local text processing on existing files does not require web collection."
   }
 ]

@@ -1,6 +1,6 @@
 # Property and travel market
 
-72 cloud templates cover real estate listings and travel inventory (sales, rentals, hotels, short-term rentals, and flights). Both are listing markets where users want prices, inventory, and availability by location.
+Cloud templates cover real estate listings and travel inventory (sales, rentals, hotels, short-term rentals, and flights). Both are listing markets where users want prices, inventory, and availability by location.
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
@@ -18,30 +18,31 @@ Japan, France, Spain, and Italy have the deepest property coverage. German prope
 
 ## Property for sale
 
-| id | Template | Market | Acct | Fields |
-|---|---|---|---|---|
-| 1200 <!-- id:1200 --> | Suumo Used Apartment Detail Scraper | Japan | FREE | 34 |
-| 40 <!-- id:40 --> | Suumo Detached House Details Scraper | Japan | FREE | 30 |
-| 1731 <!-- id:1731 --> | Homes Detached House detail pages Scraper | Japan | FREE | 28 |
-| 1987 <!-- id:1987 --> | Suumo Land Listings Scraper | Japan | FREE | 14 |
-| 431 <!-- id:431 --> | Idealista Details Scraper | Spain | **STANDARD** | 20 |
-| 1376 <!-- id:1376 --> | Idealista Real Estate Listing Scraper | Italy | **STANDARD** | 15 |
-| 1379 <!-- id:1379 --> | Idealista Real Estate Detail Scraper | Italy | **STANDARD** | 15 |
-| 1628 <!-- id:1628 --> | Trovacasa Scraper | Italy | FREE | 16 |
-| 1574 <!-- id:1574 --> | Seloger biens à vendre Scraper | France | **STANDARD** | 17 |
-| 2239 <!-- id:2239 --> | Leboncoin Immobilier Infos Scraper | France | FREE | 16 |
-| 369 <!-- id:369 --> | Lamudi Post Details Scraper | LatAm | FREE | 15 |
-| 385 <!-- id:385 --> | Metros Cúbicos Details Scraper | Mexico | FREE | 14 |
-| 421 <!-- id:421 --> | Vivanuncios Post Details Scraper | Spain/MX | FREE | 16 |
-| 1763 <!-- id:1763 --> | Zillow Details Scraper | US | FREE | 14 |
-| 1559 <!-- id:1559 --> | Zillow Listing Scraper (by keyword) | US | FREE | n/a |
-| 2156 <!-- id:2156 --> | Zillow Profile Scraper | US | **STANDARD** | 19 |
+| id | Template | Market | Pricing / Acct |
+|---|---|---|---|
+| 1196 <!-- id:1196 --> | Suumo Apartments Listings Scraper | Japan | FREE |
+| 1731 <!-- id:1731 --> | Homes Detached House detail pages Scraper | Japan | FREE |
+| 1987 <!-- id:1987 --> | Suumo Land Listings Scraper | Japan | FREE |
+| 431 <!-- id:431 --> | Idealista Details Scraper | Spain | **STANDARD** |
+| 1376 <!-- id:1376 --> | Idealista Real Estate Listing Scraper | Italy | **STANDARD** |
+| 1379 <!-- id:1379 --> | Idealista Real Estate Detail Scraper | Italy | **STANDARD** |
+| 1628 <!-- id:1628 --> | Trovacasa Scraper | Italy | FREE |
+| 1574 <!-- id:1574 --> | Seloger biens à vendre Scraper | France | **STANDARD** |
+| 2239 <!-- id:2239 --> | Leboncoin Immobilier Infos Scraper | France | FREE |
+| 369 <!-- id:369 --> | Lamudi Post Details Scraper | LatAm | FREE |
+| 385 <!-- id:385 --> | Metros Cúbicos Details Scraper | Mexico | FREE |
+| 421 <!-- id:421 --> | Vivanuncios Post Details Scraper | Spain/MX | FREE |
+| 766 <!-- id:766 --> | Zillow Listing Scraper (by URL) | US | $0.1/1k |
+| 1763 <!-- id:1763 --> | Zillow Details Scraper | US | FREE |
+| 1559 <!-- id:1559 --> | Zillow Listing Scraper (by keyword) | US | FREE |
+| 1684 <!-- id:1684 --> | Realtor Scraper | US | $0.1/1k |
+| 2156 <!-- id:2156 --> | Zillow Profile Scraper | US | **STANDARD** |
 
-Japan's Suumo templates return the richest property schemas (up to 34 fields on used apartments, including building age, layout, and station distance).
+Japan's Suumo and Homes templates cover apartments, detached houses, and land listings with local building and station attributes. For US properties, start with 766 (`Zillow Listing Scraper (by URL)`), 1559, or 1684 (`Realtor Scraper`), then run 1763 (`Zillow Details Scraper`) on shortlisted URLs.
 
 Idealista Italy splits listing from detail, with detail costing several times more per line. Run listing wide and detail narrow.
 
-2156 (`Zillow Profile Scraper`) collects real estate agents rather than properties. Use 1763 or 1559 for property listings.
+2156 (`Zillow Profile Scraper`) collects real estate agents rather than properties. Use 766, 1559, 1763, or 1684 for property listings.
 
 ## Rentals
 
@@ -60,28 +61,29 @@ Dedicated rental templates cover Japan only. For other markets, check whether th
 |---|---|---|---|
 | 1550 <!-- id:1550 --> | Google Hotel Scraper | global | FREE |
 | 1705 <!-- id:1705 --> | Google Hotel Scraper (by URLs) | global | FREE |
+| 219 <!-- id:219 --> | Booking.com Hotel Listing Scraper | global / EN | FREE |
 | 205 <!-- id:205 --> | Trip.com Scraper | global | **STANDARD** |
 | 1037 <!-- id:1037 --> | Booking.com Hotel Details Scraper | Germany | FREE |
 | 1035 <!-- id:1035 --> | Booking Hotel Listing Scraper | Germany | FREE |
 | 927 <!-- id:927 --> | Booking Hôtel Info Scraper | France | FREE |
 | 1692 <!-- id:1692 --> | Booking Details Scraper for Spanish | Spain | FREE |
+| 1015 <!-- id:1015 --> | Booking Japan Listings Scraper | Japan | FREE |
 | 1691 <!-- id:1691 --> | Hoteles Details Scraper | Spain | **STANDARD** |
 | 1310 <!-- id:1310 --> | Jalan Hotel Listings Scraper | Japan | FREE |
 | 1279 <!-- id:1279 --> | Tripadvisor Hotel Details Scraper | Japan | **STANDARD** |
 | 1421 <!-- id:1421 --> | Agoda Hotel Scraper | Korea | FREE |
 
-1550 (`Google Hotel Scraper`) is the default free starting point because it works globally without a plan gate and aggregates rates across booking sites.
-
-Booking.com templates are split by locale (1037 and 1035 for Germany, 927 for France, 1692 for Spain). Pick the template matching the target market.
+1550 (`Google Hotel Scraper`) is the default free starting point because it aggregates rates across booking sites globally. For Booking.com directly, start with 219 (`Booking.com Hotel Listing Scraper`) for English/global searches, or choose a locale-specific variant (1037/1035 Germany, 927 France, 1692 Spain, 1015 Japan).
 
 ## Short-term rentals
 
 | id | Template | Market | Acct |
 |---|---|---|---|
+| 1282 <!-- id:1282 --> | Airbnb Scraper (by Keyword) | global | FREE |
 | 120 <!-- id:120 --> | Airbnb Room Details Scraper | global | FREE |
 | 2219 <!-- id:2219 --> | Airbnb Hotel Details Scraper (Japan) | Japan | **STANDARD** |
 
-For Airbnb reviews instead of listings, see `review-reputation-analysis.md`.
+Run 1282 (`Airbnb Scraper (by Keyword)`) to discover listings in a destination, then pass shortlisted room URLs into 120 (`Airbnb Room Details Scraper`). For Airbnb reviews instead of listings, see `review-reputation-analysis.md`.
 
 ## Flights
 

@@ -64,7 +64,7 @@ Full per-client steps live at [docs.octoparse.com/en/mcp](https://docs.octoparse
 
 Add these skills to Claude Code, Cursor, Codex, Antigravity, Gemini CLI, VS Code, or OpenClaw, and your agent connects to the hosted Octoparse MCP server (`https://mcp.octoparse.com`, 17 tools, 300 requests per minute, no local CLI or browser runtime). With one install, your agent can:
 
-- **Scrape major platforms and regional directories.** Pick from 680+ maintained templates in the [Template Gallery](https://www.octoparse.com/template) across Google Maps, Amazon, LinkedIn, Indeed, Booking, TripAdvisor, Reddit, TikTok, YouTube, and local directories in 8 languages (Gelbe Seiten, Pagesjaunes, Naver, Suumo, MercadoLibre, North Data, Pappers, Hello Work).
+- **Scrape major platforms and regional directories.** Pick from 680+ maintained templates in the [Template Gallery](https://www.octoparse.com/template) across Google Maps, Google AI Overviews, Amazon (products and US/global reviews), eBay, Walmart, LinkedIn, Indeed, Glassdoor, Booking, TripAdvisor, Reddit, TikTok, YouTube, Pinterest, universal Markdown/article crawling, and local directories in 8 languages (Gelbe Seiten, Pagesjaunes, Naver, Suumo, MercadoLibre, North Data, Pappers, Hello Work).
 - **Collect data from any uncovered site in plain language.** When no template fits, Octoparse Cloud Agent inspects the live page in Octoparse Cloud and uses **Quick Run** (`create_agent_data_task`) to return a one-off structured dataset with no scraper code.
 - **Build reusable cloud scrapers without writing code.** Use Cloud Agent **Build & Run** (`create_agent_scraper`) to generate, test, and run a reusable Python scraper in Octoparse Cloud with editable inputs, without local Playwright or Crawlee code or container deploys.
 - **Re-run and export existing Octoparse Desktop tasks.** Find, run, schedule, and export cloud-capable tasks you already built in Octoparse Desktop alongside Template Gallery and Cloud Agent tasks.
@@ -80,7 +80,7 @@ Three scoped skills ship in one plugin and can also be installed individually wi
 
 | Skill | What it does |
 |---|---|
-| **[`octoparse-ultimate-scraper`](skills/octoparse-ultimate-scraper/)** | Routes collection requests across existing account tasks, 680+ maintained templates in the Template Gallery (9 workflow guides and verified chaining rules), and Octoparse Cloud Agent (Quick Run and Build & Run, with scope planning and explicit paid-proxy consent). |
+| **[`octoparse-ultimate-scraper`](skills/octoparse-ultimate-scraper/)** | Routes collection requests across existing account tasks, 680+ maintained templates in the Template Gallery (flat platform lookup index, 11 workflow guides, and verified chaining rules), and Octoparse Cloud Agent (Quick Run and Build & Run, with scope planning and explicit paid-proxy consent). |
 | **[`octoparse-task-manager`](skills/octoparse-task-manager/)** | Manages tasks after creation: task inventory by `kind`, cloud schedules (Standard+), concurrency and priority settings, Python `agent_scraper` input updates, subtask logs and page screenshot diagnostics with Cloud Agent repair, live row previews, partial-data recovery, and 5-format exports. |
 | **[`octoparse-mcp-setup`](skills/octoparse-mcp-setup/)** | Connects and authorizes `https://mcp.octoparse.com` across Claude Code, Codex, Antigravity, Cursor, VS Code, OpenClaw, Gemini CLI, Qwen Code, TRAE, and web Connectors (ChatGPT, Claude, Gemini, Grok). Covers OAuth 2.1, `Authorization: Bearer` API key setup, expired sessions, and HTTP 401/403/429 diagnosis. |
 
@@ -105,13 +105,15 @@ Need pay-per-use **Data Hub** Apps instead? Those run on the separate Data Hub M
 
 | Use case | Example prompt |
 |---|---|
+| RAG and content crawling | Crawl our documentation site into clean Markdown with `Universal Content Scraper` and export JSON for our AI knowledge base. |
+| GEO and AI search visibility | Track whether our brand and competitors are cited in Google AI Overviews for these 50 buyer prompts every week. |
 | Lead generation | Find dentists in Chicago on Google Maps, crawl their websites for emails and social links, and export a CSV. |
-| Scheduled price monitoring | Track price, stock, and seller for these 20 Amazon Germany ASINs and schedule the scraper every Monday at 09:00. |
+| Scheduled price monitoring | Track price, stock, and seller for these 20 Amazon Germany ASINs or eBay listings and schedule the scraper every Monday at 09:00. |
 | Quick Run custom collection | Collect exhibitor names, booth numbers, and website URLs from this conference directory once and export to Excel. |
 | Build & Run custom scraper | Build a reusable scraper for this supplier portal with a keyword input parameter and run it in Octoparse Cloud. |
 | Diagnostic repair | My custom scraper finished with 0 rows. Inspect the subtask logs and page screenshots and tell Cloud Agent to fix it. |
-| Market and review research | Pull recent hotel reviews from TripAdvisor, Booking, and Google Maps, or check Amazon Best Sellers across the top 50 listings. |
-| Local directories and registries | Find plumbers in Munich on Gelbe Seiten, pull Suumo apartments in Setagaya, or vet suppliers on Kompass and North Data. |
+| Reviews, influencers, and trends | Pull Amazon US product reviews, vet TikTok and YouTube creators, or scan Pinterest Trends and Reddit discussions. |
+| Local directories and registries | Find plumbers in Munich on Gelbe Seiten, pull Suumo apartments in Tokyo, or vet suppliers on Kompass and North Data. |
 
 ---
 

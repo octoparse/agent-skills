@@ -1,8 +1,8 @@
 # Jobs and talent market
 
-46 cloud templates collect job postings. Users run them either to identify hiring employers or to analyze hiring volume and compensation.
+Cloud templates collect job postings across global boards (LinkedIn, Indeed, Glassdoor) and deep regional markets (Japan, Germany, France, Spain, Australia). Users run them either to identify hiring employers or to analyze hiring volume and compensation.
 
-Japan is the deepest market (18 templates). There is no US-specific job board template beyond LinkedIn and Craigslist.
+Japan is the deepest regional market. Global LinkedIn, Indeed, and Glassdoor templates cover the US and international markets.
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
@@ -19,19 +19,24 @@ Japan is the deepest market (18 templates). There is no US-specific job board te
 
 ## Global
 
-| id | Template | Acct | Note |
+| id | Template | Pricing / Acct | Note |
 |---|---|---|---|
-| 1542 <!-- id:1542 --> | 🔥 LinkedIn Job Scraper | FREE | Broadest coverage |
-| 1626 <!-- id:1626 --> | LinkedIn Job Details Page Scraper | **STANDARD** | Detail pass |
-| 2000 <!-- id:2000 --> | Craigslist Job Details Scraper | FREE | US classifieds |
+| 1107 <!-- id:1107 --> | 🔥 Indeed Job Scraper | $2/1k (credits) | Broadest global Indeed coverage; built-in detail stage |
+| 2307 <!-- id:2307 --> | Glassdoor Job Scraper | $0.3/1k | Global Glassdoor job postings |
+| 1542 <!-- id:1542 --> | 🔥 LinkedIn Job Scraper | FREE | No login required; look up by id |
+| 1746 <!-- id:1746 --> | LinkedIn Job Scraper (Login Required) | FREE | Cloud session variant; look up by id |
+| 1626 <!-- id:1626 --> | LinkedIn Job Details Page Scraper | **STANDARD** | Detail pass; look up by id |
 
-1542 and 1626 have unusable slugs (`ffffff` and `eeeeeee`); look them up with `get_template(templateId=...)`. LinkedIn templates are fragile; expect partial results and do not rely on them for time-critical schedules.
+1542, 1746, and 1626 have placeholder slugs (`ffffff`, `dddddddd`, `eeeeeee`); look them up with `get_template(templateId=...)`. LinkedIn templates are fragile; expect partial results and do not rely on them for time-critical schedules.
+
+1107 (`🔥 Indeed Job Scraper`) collects detail pages internally and costs $2 per 1,000 rows (charged from account credits). Do not chain a separate Indeed detail template after it.
 
 ## Japan
 
-| id | Template | Acct | Fields |
+| id | Template | Pricing / Acct | Fields |
 |---|---|---|---|
 | 1291 <!-- id:1291 --> | Hello Work Job Listings Scraper (Cloud Only) | **STANDARD** | 59 |
+| 531 <!-- id:531 --> | JP Indeed Job Listing Scraper by keywords | $0.3/1k | n/a |
 | 1323 <!-- id:1323 --> | Hello Work Job Details Scraper | FREE | 18 |
 | 2220 <!-- id:2220 --> | En Japan Job Listings Scraper | **STANDARD** | 16 |
 | 1749 <!-- id:1749 --> | Stanby Jobs Scraper | **STANDARD** | 15 |
@@ -66,7 +71,7 @@ Japan is the deepest market (18 templates). There is no US-specific job board te
 
 Stepstone splits listing from detail, and detail costs roughly twenty times more per line. Run listing first, filter, then run detail only on shortlisted roles.
 
-Glassdoor template coverage is Germany only.
+For Glassdoor postings outside Germany, use global `2307` (`Glassdoor Job Scraper`).
 
 ## France
 
@@ -98,7 +103,7 @@ Italy and Korea have no preset job templates. Offer Octoparse Cloud Agent (`../c
 - Promise candidate resumes or contact details. No template returns them.
 - Run a detail template across a full listing result. Stepstone detail costs roughly twenty times listing per line; filter first.
 - Build a time-critical schedule on LinkedIn templates.
-- Offer preset Glassdoor templates outside Germany, or preset job templates for Italy or Korea. State the template gap honestly and offer Cloud Agent if the user names a public job board.
+- Offer preset job templates for Italy or Korea. State the template gap honestly and offer Cloud Agent if the user names a public job board.
 - Equate posting counts with headcount. Employers repost, cross-post, or leave filled roles online.
 
 ## Report

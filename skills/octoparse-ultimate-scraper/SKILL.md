@@ -41,16 +41,19 @@ Pay-per-use Data Hub Apps run on a separate Data Hub MCP endpoint (`https://mcp-
 
 Check the account first when a user mentions a job they have run before. One `list_tasks(keyword=...)` call confirms whether the task already exists.
 
-Use a maintained cloud template when one fits. When no cloud template covers the site (including local-only templates, Temu, TikTok Shop, US Amazon review text, or custom fields), do not force an unrelated template onto the site. Read `references/cloud-agent.md` and route to Cloud Agent instead.
+Use a maintained cloud template when one fits. When no cloud template covers the site (including local-only templates, Temu, TikTok Shop, Instagram, Facebook, or custom fields), do not force an unrelated template onto the site. Read `references/cloud-agent.md` and route to Cloud Agent instead.
 
-Before deciding that no template exists, check both the matching workflow guide's curated ids and a full-intent `search_templates` query. Semantic recall is uneven, so a thin search result alone does not prove a template is absent.
+Before deciding that no template exists, check `references/template-index.md`, the matching workflow guide's curated ids, and a full-intent `search_templates` query. Semantic recall is uneven, so a thin search result alone does not prove a template is absent.
 
-### Step 2. Route to a workflow guide
+### Step 2. Route to the template index or a workflow guide
 
-Guides are grouped by user goal, not by upstream category tags. Read the matching guide before choosing a template.
+For a quick single-platform lookup (Google Maps, Amazon, eBay, Walmart, YouTube, TikTok, X, Reddit, Pinterest, LinkedIn, Indeed, Glassdoor, Booking, Zillow, Universal Content Scraper), read `references/template-index.md` first.
+
+For multi-step recipes, market selection, and platform limitations, read the matching goal-based workflow guide:
 
 | The user wants to | Read `references/workflows/...` |
 |---|---|
+| Crawl sites, blogs, or docs into Markdown/JSON for AI, RAG, or research | `content-and-rag.md` |
 | Find leads, contacts, emails, or local business lists | `lead-generation.md` |
 | Track prices or stock for known products | `competitor-price-monitoring.md` |
 | Discover what exists or sells in a category | `product-market-research.md` |
@@ -59,7 +62,8 @@ Guides are grouped by user goal, not by upstream category tags. Read the matchin
 | Research hiring, job postings, or the talent market | `talent-recruitment.md` |
 | Research property, rentals, hotels, or flights | `property-travel-market.md` |
 | Monitor social conversation, brand mentions, or news | `social-listening.md` |
-| Capture search engine results for keywords | `serp-visibility.md` |
+| Vet influencers, audit creator engagement, or research rising trends | `influencer-and-trends.md` |
+| Capture organic SERPs or track GEO brand visibility in Google AI Overviews and AI Mode | `serp-visibility.md` |
 
 Read `references/chaining.md` before proposing a multi-template pipeline.
 
@@ -81,9 +85,9 @@ Look up the chosen template with `get_template`. Pass either `templateId` or `te
 
 Read four items from the response:
 - **`templateName`.** Pass this slug verbatim to `create_template_scraper`, never the display title. Copy placeholder slugs such as `aaaaaaaaa` verbatim.
-- **`inputSchema[].field`.** Use these exact keys in `parameters`. Field names are normalized and do not match offline documentation.
+- **`inputSchema[].field` and `apiEnabled`.** Use exact `field` keys in `parameters`. Field names are normalized and do not match offline documentation. Skip optional fields marked `apiEnabled: false` because MCP/API runs do not accept them.
 - **`sourceTree`.** Read root and nested options for source-backed fields and pass option `key` values, not display labels.
-- **`executionMode` and `pricing`.** Confirm `"Cloud"` is present and quote the live per-line rate if returned.
+- **`executionMode`, `status`, and `pricing` / `versionPricings`.** Confirm `"Cloud"` is present and `status` is `"Published"`, and quote the live per-line rate if returned.
 
 The service response omits the plan tier gate. Treat `STANDARD` tags in workflow guides as cautions to raise with the user, and trust any live entitlement error.
 
@@ -91,7 +95,7 @@ If `get_template` returns nothing or the template is local-only, tell the user p
 
 ### Step 4. Confirm scope, then run
 
-Skip confirmation for small lookups. For list-shaped jobs, confirm target site, region, row cap, and required fields before launching. Check billing rules in `references/gotchas.md`:
+Skip confirmation for small lookups. Confirm target site, region, row cap, and estimated spend before launching whenever a run is estimated over 500 rows, over 100 rows on a Free account, or over $5 in credits (require explicit confirmation before runs estimated over $20). Check billing rules in `references/gotchas.md`:
 - Free accounts include 2,000 monthly rows and stop each run at 100 rows. Basic ($19/month) includes 10,000 monthly rows with no per-run cap. Standard and above have no monthly row cap.
 - Pay-per-result templates priced at $2 per 1,000 rows or higher charge from account credits rather than the Free or Basic monthly row allowance. Lower-priced pay-per-result templates draw from monthly rows on Free and Basic.
 

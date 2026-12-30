@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "Official Octoparse agent skills for Template Gallery, Cloud Agent, task management, and MCP setup",
-    "version": "3.0.0"
+    "version": "3.1.0"
   },
   "plugins": [
     {
       "name": "octoparse",
       "source": "./",
       "description": "Official Octoparse agent skills for the hosted MCP server. Collect structured web data through 680+ templates in the Template Gallery, existing Octoparse Desktop tasks, or Cloud Agent (Quick Run and Build & Run), plus cloud scheduling, log and screenshot diagnostics, 5-format exports, and MCP setup.",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "author": {
         "name": "Octoparse",
         "url": "https://www.octoparse.com",
