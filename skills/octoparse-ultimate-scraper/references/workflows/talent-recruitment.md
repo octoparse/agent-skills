@@ -1,38 +1,31 @@
 # Jobs and talent market
 
-46 cloud templates collect job postings. Two distinct uses: sourcing candidates from
-postings, and reading the market — who is hiring, for what, at what salary.
+46 cloud templates collect job postings. Users run them either to identify hiring employers or to analyze hiring volume and compensation.
 
-Japan is by far the deepest market here (18 templates). There is no US-focused job board
-template beyond LinkedIn and Craigslist.
+Japan is the deepest market (18 templates). There is no US-specific job board template beyond LinkedIn and Craigslist.
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
-## Step 1 — Which question?
+## Step 1. Identify the question
 
 | The user asks | Read as |
 |---|---|
-| "find candidates for X" | sourcing — but see the warning below |
-| "who is hiring for X" | market signal — hiring volume as a growth indicator |
-| "what do X roles pay" | compensation research |
-| "what does <company> post" | competitor headcount tracking |
+| "find candidates for X" | Sourcing (see limitation below) |
+| "who is hiring for X" | Hiring-volume market signal |
+| "what do X roles pay" | Compensation research |
+| "what does <company> post" | Competitor hiring tracking |
 
-**These templates collect job postings, not candidate profiles.** Nothing in the library
-returns résumés or candidate contact details. Sourcing here means identifying employers
-and roles, then reaching people through another channel. Say this before promising a
-candidate list.
+**These templates collect job postings, not candidate profiles.** No template returns resumes or candidate contact details. Sourcing here identifies employers and open roles, not individual candidates. State this clearly before running.
 
 ## Global
 
 | id | Template | Acct | Note |
 |---|---|---|---|
-| 1542 <!-- id:1542 --> | 🔥 LinkedIn Job Scraper | FREE | broadest coverage |
-| 1626 <!-- id:1626 --> | LinkedIn Job Details Page Scraper | **STANDARD** | detail pass |
+| 1542 <!-- id:1542 --> | 🔥 LinkedIn Job Scraper | FREE | Broadest coverage |
+| 1626 <!-- id:1626 --> | LinkedIn Job Details Page Scraper | **STANDARD** | Detail pass |
 | 2000 <!-- id:2000 --> | Craigslist Job Details Scraper | FREE | US classifieds |
 
-1542 and 1626 both have unusable slugs (`ffffff`, `eeeeeee`) — look them up with
-`get_template(templateId=...)`. LinkedIn templates are the most fragile in the library;
-expect partial results and retries, and do not build a time-critical workflow on them.
+1542 and 1626 have unusable slugs (`ffffff` and `eeeeeee`); look them up with `get_template(templateId=...)`. LinkedIn templates are fragile; expect partial results and do not rely on them for time-critical schedules.
 
 ## Japan
 
@@ -52,14 +45,11 @@ expect partial results and retries, and do not build a time-critical workflow on
 | 785 <!-- id:785 --> | Woman Type Job Details Scraper | FREE | 9 |
 | 926 <!-- id:926 --> | Openwork Job Reviews Scraper (Cloud only) | **STANDARD** | 12 |
 
-**1291 Hello Work is the single richest job template in the library at 59 fields** — it
-is the government employment service, so coverage is broad and the data is structured.
-Start here for any Japanese labour-market question.
+1291 (`Hello Work`) is the richest job template at 59 fields because it pulls from Japan's public employment service. Start there for Japanese labor-market research.
 
-1749 and 1776 have unusable slugs (`1749`, `1776`) — look them up by id.
+1749 and 1776 have numeric slugs (`1749`, `1776`); look them up with `get_template(templateId=...)`.
 
-926 is employer reviews, not postings — it belongs with `review-reputation-analysis.md`
-but is listed here because employer brand and hiring usually come up together.
+926 collects employer reviews rather than postings (also listed in `review-reputation-analysis.md`).
 
 ## Germany
 
@@ -74,10 +64,9 @@ but is listed here because employer brand and hiring usually come up together.
 | 1051 <!-- id:1051 --> | Freelancermap Job Scraper (Listing) | FREE |
 | 1052 <!-- id:1052 --> | Freelancermap Job Scraper (Details) | FREE |
 
-Stepstone splits listing from detail, and detail costs roughly twenty times more per line.
-Run the listing pass to filter, then detail only on what survives.
+Stepstone splits listing from detail, and detail costs roughly twenty times more per line. Run listing first, filter, then run detail only on shortlisted roles.
 
-Glassdoor is covered for Germany only.
+Glassdoor template coverage is Germany only.
 
 ## France
 
@@ -90,10 +79,7 @@ Glassdoor is covered for Germany only.
 | 2211 <!-- id:2211 --> | Leboncoin Emploi Infos Scraper | FREE |
 | 1290 <!-- id:1290 --> | Malt freelance Info Scraper | FREE |
 
-1632 Francetravail is the public employment service — the French counterpart to Hello
-Work, and the best free source for market-wide French hiring data.
-
-1290 Malt is the only freelance-marketplace template outside Germany's Freelancermap.
+1632 (`Francetravail`) is France's public employment service and the strongest free source for French hiring data. 1290 (`Malt`) is the only freelance marketplace template outside Germany's Freelancermap.
 
 ## Spain and Australia
 
@@ -105,23 +91,16 @@ Work, and the best free source for market-wide French hiring data.
 | 1949 <!-- id:1949 --> | Seek Listing Scraper (by URL) | Australia | FREE |
 | 2142 <!-- id:2142 --> | Seek Details Scraper (by URL) | Australia | FREE |
 
-Italy and Korea have no preset job templates — use **Octoparse Cloud Agent**
-(`../cloud-agent.md`) if the user names a specific local job board.
+Italy and Korea have no preset job templates. Offer Octoparse Cloud Agent (`../cloud-agent.md`) if the user names a specific public local job board.
 
 ## Do not
 
-- Promise candidate résumés or contact details. No template returns them.
-- Run a detail template across a full listing result. Stepstone detail costs about twenty
-  times listing per line; filter first.
-- Build a scheduled workflow on LinkedIn templates.
-- Offer preset Glassdoor templates outside Germany, or preset job templates for Italy or
-  Korea. Name the template coverage gap honestly, and offer Cloud Agent only if the user
-  has a target public job board.
-- Read posting counts as headcount. A company may repost, cross-post, or advertise roles
-  it never fills.
+- Promise candidate resumes or contact details. No template returns them.
+- Run a detail template across a full listing result. Stepstone detail costs roughly twenty times listing per line; filter first.
+- Build a time-critical schedule on LinkedIn templates.
+- Offer preset Glassdoor templates outside Germany, or preset job templates for Italy or Korea. State the template gap honestly and offer Cloud Agent if the user names a public job board.
+- Equate posting counts with headcount. Employers repost, cross-post, or leave filled roles online.
 
 ## Report
 
-Give the user: which boards were covered for their market, the posting count, and the
-gap between postings and actual hiring. When they asked for candidates, restate plainly
-that the output is employers and roles, not people.
+Give the user which job boards were covered, the posting count, and the difference between open postings and actual hiring. When they asked for candidates, restate clearly that the rows represent employers and job postings, not candidate profiles.

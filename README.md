@@ -43,26 +43,15 @@ These skills connect coding agents to the hosted Octoparse MCP server (`https://
 
 ## Quick start
 
-Pick the path that matches your client.
-
-### Coding agents
-
-**Claude Code (plugin installs all 3 skills and registers MCP together):**
-
-```
-/plugin marketplace add octoparse/agent-skills
-/plugin install octoparse@octoparse-agent-skills
-```
-
-Then run `/mcp` and sign in to Octoparse via OAuth 2.1.
-
-**Cursor, Codex, Antigravity, Gemini CLI, VS Code, Windsurf, OpenClaw (70+ agents):**
+### Coding agents (Claude Code, Cursor, Codex, Antigravity, Gemini CLI, VS Code, OpenClaw)
 
 ```bash
 npx skills add octoparse/agent-skills
 ```
 
-`npx skills add` installs the skill files only. Connect `https://mcp.octoparse.com` in your client (or ask your agent to run `octoparse-mcp-setup`), then sign in via OAuth 2.1 or an `Authorization: Bearer` API key.
+Then ask your agent to connect Octoparse MCP (the bundled `octoparse-mcp-setup` skill walks through your client's config and OAuth 2.1 login for `https://mcp.octoparse.com`).
+
+In Claude Code, you can also install the plugin bundle (skills and MCP server in one step) under [Installation](#installation).
 
 ### Web and mobile apps (ChatGPT, Gemini, Claude, Grok)
 

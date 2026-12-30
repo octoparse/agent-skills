@@ -89,8 +89,6 @@ The service response omits the plan tier gate. Treat `STANDARD` tags in workflow
 
 If `get_template` returns nothing or the template is local-only, tell the user plainly and offer Cloud Agent (`references/cloud-agent.md`) instead of substituting a different template.
 
-If `templates/<id>-*/LIMITATIONS.md` exists for the chosen template, read it before running. Skip this step when no pack exists.
-
 ### Step 4. Confirm scope, then run
 
 Skip confirmation for small lookups. For list-shaped jobs, confirm target site, region, row cap, and required fields before launching. Check billing rules in `references/gotchas.md`:

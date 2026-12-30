@@ -4,7 +4,7 @@
     "generated_at": "2026-07-24",
     "template_count": 672
   },
-  "note": "Routing projection only. Input/output schemas and sourceTree are served by the Octoparse MCP service; fetch them with search_templates(id=...).",
+  "note": "Routing projection only. Input/output schemas and sourceTree are served by the Octoparse MCP service; fetch them with get_template(templateId=...).",
   "templates": [
     {
       "template_id": 7,

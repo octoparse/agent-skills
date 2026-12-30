@@ -1,29 +1,22 @@
 # Product and market research
 
-Finding out what exists and what is selling in a category: listings, search results,
-bestseller ranks, assortment, price bands. 87 cloud templates collect e-commerce
-**listing** and **search** pages.
+Finding out what exists and what sells in a category: listings, search results, bestseller ranks, assortment, and price bands. 87 cloud templates collect e-commerce listing and search pages.
 
-If the user already knows which products to watch, that is
-`competitor-price-monitoring.md` — the split is listing pages versus detail pages.
+If the user already knows which products to watch, use `competitor-price-monitoring.md`. Market research uses listing pages; price monitoring uses detail pages.
 
-For marketplaces not covered by a cloud template (including Temu, TikTok Shop, or
-regional/niche stores), route to **Octoparse Cloud Agent** (`create_agent_data_task` for
-a one-off market snapshot, `create_agent_scraper` for recurring tracking — see
-`../cloud-agent.md`).
+For marketplaces outside the Template Gallery (including Temu, TikTok Shop, or regional stores), use Octoparse Cloud Agent (`create_agent_data_task` for a Quick Run snapshot, or `create_agent_scraper` for Build & Run recurring tracking; see `../cloud-agent.md`).
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
-## Step 1 — Discovery mode
+## Step 1. Pick the discovery mode
 
 | The user asks | Use |
 |---|---|
-| "what's selling in <category>" | a bestseller / ranking template |
+| "what's selling in <category>" | a bestseller or ranking template |
 | "what's available for <keyword>" | a keyword search template |
 | "everything in <category page>" | a listing template by URL |
 
-Bestseller templates answer demand questions; keyword templates answer assortment and
-price-band questions. They are not interchangeable.
+Bestseller templates answer demand questions. Keyword templates answer assortment and price-band questions. They are not interchangeable.
 
 ## Bestsellers and demand signals
 
@@ -36,18 +29,13 @@ price-band questions. They are not interchangeable.
 | 1061 <!-- id:1061 --> | Amazon Kindle Rankings Scraper | Japan | **STANDARD** |
 | 2035 <!-- id:2035 --> | Hwahae Category Trending Ranking Scraper | Korea | FREE |
 
-All free. The Amazon four are the highest-value free templates in the library for demand
-research — Best Sellers shows what moves, Most Wished For shows unmet demand.
+All four global Amazon ranking templates are free. Best Sellers shows what moves; Most Wished For shows unmet demand.
 
 ## Keyword and category search
 
-**Amazon** — mostly per-country, but check the multi-market ones first.
+### Amazon
 
-**1153 covers 21 marketplaces** through a `site` picker plus a dependent
-`confirm_your_site` field, and it is free. Read its `sourceTree` from
-`get_template(templateId=1153)` — both levels resolve in that one call, so no
-`input_required` round-trip is needed. One template usually replaces the whole country
-list below.
+1153 covers 21 marketplaces through a `site` picker and a dependent `confirm_your_site` field, and it is free. Read its `sourceTree` from `get_template(templateId=1153)` to resolve both levels in one call without an `input_required` round-trip. Check 1153 before reaching for a single-country template below.
 
 | id | Template | Market | Acct |
 |---|---|---|---|
@@ -59,7 +47,7 @@ list below.
 | 186 <!-- id:186 --> | Amazon Product Listing Scraper | UK | **STANDARD** |
 | 109 <!-- id:109 --> | Amazon Product Listing Scraper | India | **STANDARD** |
 
-**Marketplaces and retailers by market**
+### Marketplaces and retailers by market
 
 | id | Template | Market | Acct |
 |---|---|---|---|
@@ -91,8 +79,9 @@ list below.
 | 1104 <!-- id:1104 --> | Falabella Retails Listing Scraper (Keywords) | LatAm | FREE |
 | 2107 <!-- id:2107 --> | Frávega Product Listing Scraper (Keyword) | Argentina | FREE |
 
-**Korea** — the deepest non-Japanese market here, and the only place Korean coverage is
-strong. Reach for it confidently.
+### Korea
+
+Korea is the deepest non-Japanese e-commerce market in the Template Gallery.
 
 | id | Template | Acct |
 |---|---|---|
@@ -107,33 +96,19 @@ strong. Reach for it confidently.
 
 ## Listing then detail
 
-Listing output is thin by design — most templates here return 5 to 13 fields, against 20
-to 47 for detail templates. Listings carry name, display price, and URL; they omit stock,
-seller, variants, specs, and shipping.
+Listing templates return 5 to 13 fields (name, display price, URL) and omit stock, seller, variants, specs, and shipping, whereas detail templates return 20 to 47 fields.
 
-The standard two-pass:
-
-    listing template  ──product URLs──▶  detail template (competitor-price-monitoring.md)
-
-Run the listing pass wide, filter to what matters, then run the detail pass narrow.
-Running detail across a full listing result is the most common way to overspend here.
+Run the listing pass wide, filter to the products that matter, and pass only those product URLs into a detail template from `competitor-price-monitoring.md`. Running a detail pass across a full listing result wastes rows and credits.
 
 ## Do not
 
-- Use a listing template when the user needs specs, stock, or seller data. Check the
-  field count first — under about 10 fields, it is a listing template.
-- Reach for a per-country Amazon template before checking 1153, which is free and covers
-  21 marketplaces from a single `site` picker.
-- Promise local currency. Verified: a run against amazon.de returned prices in USD,
-  because the cloud runner's location drives currency, not the site selection.
-- Read bestseller rank as sales volume. Rank is ordinal; no template returns units sold.
-- Treat a keyword search as exhaustive. Results are what the site's search returned on
-  that run, ranked by the site's own relevance, not a full catalogue.
-- Force an unrelated template onto an uncovered marketplace (such as Temu or TikTok Shop)
-  — use **Octoparse Cloud Agent** (`../cloud-agent.md`) instead.
+- Use a listing template when the user needs specs, stock, or seller data. Check field depth first; under roughly 10 fields means a listing template.
+- Pick a single-country Amazon template before checking 1153, which is free and covers 21 marketplaces.
+- Promise local currency. Scraping amazon.de returned USD because the cloud runner's location controlled currency.
+- Treat bestseller rank as sales volume. Rank is ordinal; no template returns units sold.
+- Treat keyword search results as an exhaustive catalogue. Search returns a ranked slice for that query.
+- Force an unrelated template onto an uncovered marketplace (such as Temu or TikTok Shop). Use Octoparse Cloud Agent (`../cloud-agent.md`) instead.
 
 ## Report
 
-Give the user: how many products came back, which fields the listing pass actually
-carries, and that a detail pass is needed for anything beyond name and price. Say
-explicitly that search results are a ranked slice, not the full assortment.
+Give the user the product count, which fields the listing pass includes, and note that a detail pass is needed for stock, seller, or specs. State plainly that search results are a ranked slice, not the full catalogue.

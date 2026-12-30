@@ -7,7 +7,7 @@ structured data, and a committed copy would become a stale mirror.
 
 What IS committed is `data/catalog.json` -- a thin projection carrying only the
 fields needed to *route* a request to a template. Schemas, field definitions and
-`sourceTree` stay upstream and are fetched at run time via `search_templates`.
+`sourceTree` stay upstream and are fetched at run time via `get_template`.
 
 Curation files reference templates by `template_id`. `validate` re-checks those
 references against a fresh catalog so that an upstream removal fails loudly
@@ -198,7 +198,7 @@ def build(snapshot_dir: pathlib.Path, out_path: pathlib.Path) -> None:
         },
         "note": (
             "Routing projection only. Input/output schemas and sourceTree are served "
-            "by the Octoparse MCP service; fetch them with search_templates(id=...)."
+            "by the Octoparse MCP service; fetch them with get_template(templateId=...)."
         ),
         "templates": entries,
     }

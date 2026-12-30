@@ -1,28 +1,23 @@
 # Reviews and reputation
 
-44 cloud templates collect review or comment text. They are scattered across five
-category tags — Reviews, E-Commerce, Travel, Maps, Directories — so the category tag is
-useless for finding them. Select on **where the reviews live**, below.
+44 cloud templates collect review or comment text. They sit across five category tags (Reviews, E-Commerce, Travel, Maps, Directories), so select by where the reviews live rather than by tag.
 
-For platforms not covered by a preset cloud template (such as Temu, TikTok Shop, or niche
-review sites), route to **Octoparse Cloud Agent** (`create_agent_data_task` for a one-off
-pull, `create_agent_scraper` for recurring monitoring — see `../cloud-agent.md`).
+For platforms outside the Template Gallery (such as Temu, TikTok Shop, or niche review sites), use Octoparse Cloud Agent (`create_agent_data_task` for Quick Run, or `create_agent_scraper` for Build & Run; see `../cloud-agent.md`).
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
-## Step 1 — Where do the reviews live?
+## Step 1. Where do the reviews live?
 
 | The user cares about | Section |
 |---|---|
-| a local business, restaurant, clinic, shop | [Local business](#local-business) |
-| a product they sell or compete with | [Marketplace](#marketplace) |
-| a hotel, rental, or destination | [Travel](#travel) |
-| their app | [Apps](#apps) |
-| what people say in public, unprompted | [Social and forums](#social-and-forums) |
-| their employer brand | [Employer](#employer) |
+| A local business, restaurant, clinic, or shop | [Local business](#local-business) |
+| A product they sell or compete with | [Marketplace](#marketplace) |
+| A hotel, rental, or destination | [Travel](#travel) |
+| An app | [Apps](#apps) |
+| Public unprompted conversation | [Social and forums](#social-and-forums) |
+| Employer brand | [Employer](#employer) |
 
-Most reputation work needs two of these, not one. A restaurant chain cares about Google
-Maps **and** TripAdvisor; a DTC brand cares about Amazon **and** Trustpilot.
+Most reputation work spans two sources, such as Google Maps and TripAdvisor for a restaurant chain, or Amazon and Trustpilot for a DTC brand.
 
 ## Local business
 
@@ -36,19 +31,15 @@ Maps **and** TripAdvisor; a DTC brand cares about Amazon **and** Trustpilot.
 | 1679 <!-- id:1679 --> | Golocal Reviews Scraper | Germany | FREE |
 | 2209 <!-- id:2209 --> | Trustpilot Reviews Scraper (Cloud) | global | FREE |
 
-**990 before 941.** The Lite version is free and returns 21 fields against 941's 16;
-reach for 941 only if the user hits a limit the Lite version imposes.
+Check 990 before 941. The Lite version is free and returns 21 fields versus 941's 16. Use 941 only if the user hits a limit in Lite. On 941, page count is an approximate volume control (1 page is roughly 10 reviews) and requires valid Google Maps place detail URLs rather than search keywords.
 
-1150 inverts the query — it collects everything one *reviewer* wrote, which is how you
-investigate suspected review fraud rather than measure sentiment.
+1150 collects all reviews written by one reviewer, which helps investigate suspected review fraud.
 
-Reviews are downstream of discovery. The user needs place URLs first; if they do not
-have them, run a Google Maps listing template from `lead-generation.md` and feed its
-`Page_URL` in.
+Reviews run downstream of discovery. If the user does not have Google Maps place URLs yet, run a discovery template from `lead-generation.md` first and pass its `Page_URL` values in.
 
 ## Marketplace
 
-Amazon review templates are per-country and are the richest in the library.
+Amazon review templates are per-country and return the richest review schemas in the Template Gallery.
 
 | id | Template | Market | Acct | Fields |
 |---|---|---|---|---|
@@ -63,12 +54,7 @@ Amazon review templates are per-country and are the richest in the library.
 | 37 <!-- id:37 --> | Rakuten Product Review Scraper | Japan | FREE | 10 |
 | 38 <!-- id:38 --> | Yahoo Shopping Review Scraper (by URL) | Japan | FREE | 10 |
 
-Review **text** for amazon.com has no preset cloud template. The global product template
-(2218, see `competitor-price-monitoring.md`) carries rating aggregates for US products —
-state plainly that no preset template extracts amazon.com review text rather than
-substituting another country's template, and offer **Octoparse Cloud Agent**
-(`../cloud-agent.md`) if they want to attempt direct review extraction (ask for explicit
-fee consent before enabling any paid `country` proxy).
+Review text for amazon.com has no preset cloud template. The global product template (2218, see `competitor-price-monitoring.md`) returns rating aggregates for US products. State plainly that no preset template extracts amazon.com review text rather than substituting another country's template, and offer Octoparse Cloud Agent (`../cloud-agent.md`) if they want to attempt direct extraction (obtain explicit fee consent before enabling any paid `country` proxy).
 
 ## Travel
 
@@ -82,8 +68,7 @@ fee consent before enabling any paid `country` proxy).
 | 1598 <!-- id:1598 --> | Yeogi Hotel Review Scraper | Korea | **STANDARD** |
 | 1705 <!-- id:1705 --> | Google Hotel Scraper (by URLs) | global | FREE |
 
-1006 is the most expensive review template here — roughly three times 793 for the same
-platform. Use 793 unless German-locale review text is specifically required.
+1006 costs roughly three times 793 per line for the same platform. Use 793 unless German-locale review text is specifically needed.
 
 ## Apps
 
@@ -94,8 +79,7 @@ platform. Use 793 unless German-locale review text is specifically required.
 | 672 <!-- id:672 --> | Google Play Review Scraper (Cloud) | global | **STANDARD** |
 | 1068 <!-- id:1068 --> | Google Play APP Avis Scraper | France | FREE |
 
-All free per line but STANDARD-gated except 1068. For a free account, 1068 is the only
-app-review option.
+All four are free per line, though only 1068 runs without a `STANDARD` gate.
 
 ## Social and forums
 
@@ -113,8 +97,7 @@ app-review option.
 | 1516 <!-- id:1516 --> | IMDb Review Scraper | global | FREE |
 | 723 <!-- id:723 --> | Goodreads Comments Scraper | global | FREE |
 
-This section overlaps `social-listening.md`. The boundary: come here when the user knows
-*which* posts or videos to read; go there when they need to find the mentions first.
+Use this guide when the user already knows which posts or videos to read; use `social-listening.md` when they need to discover mentions first.
 
 ## Employer
 
@@ -123,28 +106,16 @@ This section overlaps `social-listening.md`. The boundary: come here when the us
 | 926 <!-- id:926 --> | Openwork Job Reviews Scraper (Cloud only) | Japan | **STANDARD** |
 | 983 <!-- id:983 --> | Kununu.com Leads Scraper | Germany | FREE |
 
-Only Japan and Germany have preset employer-review templates. No Glassdoor template
-exists — state that plainly and offer **Octoparse Cloud Agent** if they want to target a
-public employer-review page.
+Only Japan and Germany have preset employer-review templates. No Glassdoor template exists. State that plainly and offer Octoparse Cloud Agent if the user wants to target a public employer-review page.
 
 ## Do not
 
-- Promise sentiment scoring. Every template returns review **text and rating**; no
-  template computes sentiment. Analysis happens after export, by you or the user.
-- Run a review template as the first step. All of them need URLs or IDs for things
-  already found — discovery comes first.
-- Assume one Amazon review template covers several countries, or silently substitute a
-  German/UK/JP/FR/IT Amazon template for amazon.com review text.
-- Force an unrelated template onto an uncovered review site (such as Temu, TikTok Shop,
-  or Glassdoor) — state the template gap plainly and offer **Octoparse Cloud Agent**
-  instead.
-- Quote review counts as complete. Most platforms cap how deep review pagination goes;
-  a run returns a recent slice, not the full history.
+- Promise sentiment scoring. Every template returns review text and ratings; sentiment analysis happens after export.
+- Run a review template as the first step without URLs or product IDs. Discovery comes first.
+- Substitute a German, UK, Japanese, French, or Italian Amazon template for amazon.com review text.
+- Force an unrelated template onto an uncovered review site (such as Temu, TikTok Shop, or Glassdoor). State the template gap plainly and offer Octoparse Cloud Agent instead.
+- Claim collected reviews are complete history. Most platforms cap review pagination, so runs return a recent slice.
 
 ## Report
 
-Give the user: which platforms are covered by templates and which are not, the review
-volume actually collected versus the total shown on the platform, and the fact that
-sentiment analysis is a step they still have to do. When a platform they named has no
-preset template — US Amazon reviews, Glassdoor, Temu, TikTok Shop — say so directly
-rather than substituting a neighbour, and offer Cloud Agent as the custom cloud option.
+Give the user which platforms have template coverage and which do not, the collected review count versus the platform's displayed total, and state that sentiment analysis happens after export. When a requested platform has no preset template (US Amazon reviews, Glassdoor, Temu, TikTok Shop), state that directly and offer Cloud Agent as the custom cloud option.

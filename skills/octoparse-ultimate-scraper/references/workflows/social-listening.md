@@ -1,24 +1,21 @@
 # Social listening and brand monitoring
 
-45 cloud templates across social platforms and news. Use when the user needs to **find**
-mentions, track accounts, or monitor conversation.
+45 cloud templates cover social platforms and news. Use this guide when the user needs to find mentions, track accounts, or monitor conversation.
 
-When they already know which posts to read and just want the comments, go to
-`review-reputation-analysis.md`. The boundary is discovery versus depth.
+When the user already knows which posts or videos to inspect and only wants comments, use `review-reputation-analysis.md`.
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
-## Step 1 — Discovery or tracking?
+## Step 1. Discovery or tracking?
 
 | The user asks | Approach |
 |---|---|
-| "what are people saying about <brand>" | search / hashtag templates across platforms |
-| "watch <competitor>'s account" | profile and post-list templates for that account |
-| "what's trending in <topic>" | trending and subreddit templates |
-| "who is talking about us" | search templates, then a comments pass |
+| "what are people saying about <brand>" | Search or hashtag templates across platforms |
+| "watch <competitor>'s account" | Profile and post-list templates for that account |
+| "what's trending in <topic>" | Trending and subreddit templates |
+| "who is talking about us" | Search templates, then a comments pass |
 
-Brand monitoring is almost always two passes: search to find the posts, then a comments
-template on the posts that matter.
+Brand monitoring usually takes two passes: search to find posts, then a comments pass on the posts that matter.
 
 ## Twitter / X
 
@@ -32,8 +29,7 @@ template on the posts that matter.
 | 1606 <!-- id:1606 --> | Twitter Follower & Following Scraper | **STANDARD** |
 | 2146 <!-- id:2146 --> | Twitter People Search Scraper | FREE |
 
-288, 263, and 1838 all have an internal detail stage — do not chain a Twitter detail
-template after them, and do not rule them out because the catalog shows no fields.
+288, 263, and 1838 run an internal second stage. Do not chain a Twitter detail template after them, and do not rule them out when the catalog marks their fields unknown.
 
 ## TikTok
 
@@ -45,11 +41,9 @@ template after them, and do not rule them out because the catalog shows no field
 | 799 <!-- id:799 --> | TikTok Search Scraper (No Login Required) | **STANDARD** |
 | 1578 <!-- id:1578 --> | TikTok Search Scraper (Login Required) | FREE |
 
-**1578 is free but requires a logged-in session**; 799 is billed and does not. Ask which
-trade-off the user prefers before picking.
+1578 is free but requires a logged-in session; 799 is billed and requires no login. Ask which trade-off the user prefers before selecting.
 
-802 returns details **and** comments for less per line than 1996 charges for details
-alone. Prefer 802.
+802 returns details and comments for less per line than 1996 charges for details alone. Prefer 802.
 
 ## YouTube
 
@@ -64,11 +58,9 @@ alone. Prefer 802.
 | 1494 <!-- id:1494 --> | YouTube Community Scraper | FREE |
 | 1440 <!-- id:1440 --> | YouTube Transcript Scraper | **STANDARD** |
 
-262 returns 40 fields but is billed; 1813 is free and thinner. Start free, upgrade if the
-missing fields matter.
+262 returns 40 fields and is billed; 1813 is free with fewer fields. Start free unless the extra fields matter.
 
-1440 Transcript is the only template in the library that returns spoken content — useful
-when the brand mention is in the audio, not the description.
+1440 Transcript is the only template that returns spoken audio transcripts, which helps when brand mentions occur in speech rather than descriptions.
 
 ## Reddit
 
@@ -79,12 +71,11 @@ when the brand mention is in the audio, not the description.
 | 1957 <!-- id:1957 --> | Reddit Post & Comments Scraper | **STANDARD** |
 | 1044 <!-- id:1044 --> | Reddit Trending Scraper | FREE |
 
-Reddit is the cheapest platform covered here by a wide margin. The natural sequence is
-2067 to find threads, then 1957 for full comment trees.
+Reddit templates cost far less per line than other social platforms here. Run 2067 to find threads, then 1957 for full comment trees.
 
 ## Korea
 
-Korea's social coverage is its second-strongest area after e-commerce.
+Korea's social coverage is its second strongest area after e-commerce.
 
 | id | Template | Acct |
 |---|---|---|
@@ -92,9 +83,7 @@ Korea's social coverage is its second-strongest area after e-commerce.
 | 1640 <!-- id:1640 --> | Naver Blog SERP Scraper | **STANDARD** |
 | 1667 <!-- id:1667 --> | Naver News Scraper | FREE |
 
-Naver Blog is where Korean brand conversation happens — closer to a review platform than
-a blog host. Dcinside is the main forum. For Korean listening, these three beat any
-global template.
+Naver Blog carries much of Korea's brand and product conversation, and Dcinside is a major forum. For Korean listening, prefer these three over global templates.
 
 ## Other platforms and news
 
@@ -111,29 +100,17 @@ global template.
 | 1116 <!-- id:1116 --> | Yahoo News Comments Scraper | Japan | **STANDARD** |
 | 884 <!-- id:884 --> | News Picks Article Scraper | Japan | **STANDARD** |
 
-**Instagram and Facebook have no preset cloud templates.** When a brief names either, say
-so plainly rather than substituting another platform silently. Run the covered platforms
-(X, Reddit, TikTok, and YouTube carry most brand conversation), and note that **Octoparse
-Cloud Agent** (`../cloud-agent.md`) can attempt public web pages where no template
-exists — while flagging that login-walled social platforms remain restricted.
+**Instagram and Facebook have no preset cloud templates.** When a request names either, state that plainly instead of substituting another platform silently. Run the covered platforms (X, Reddit, TikTok, and YouTube). Octoparse Cloud Agent (`../cloud-agent.md`) can target public web pages where no template exists, though login-walled social platforms remain restricted.
 
 ## Do not
 
-- Promise preset template coverage for Instagram or Facebook. Neither exists in the
-  template library.
-- Promise sentiment scores. Templates return post and comment text; scoring is a
-  post-export step.
-- Chain a detail template after 288, 263, or 1838 — all three already run an internal
-  second pass.
-- Read follower counts or engagement as reach. They are the numbers shown on the page at
-  collection time, with no de-duplication or bot filtering.
-- Use 1578 without confirming the user can supply a logged-in TikTok session, or 799
-  without flagging that it is billed.
-- Treat a hashtag or search result as complete. Platforms cap how far pagination goes;
-  a run returns a recent slice.
+- Promise preset template coverage for Instagram or Facebook. Neither exists in the Template Gallery.
+- Promise sentiment scores. Templates return post and comment text; scoring happens after export.
+- Chain a detail template after 288, 263, or 1838. All three already run an internal second stage.
+- Treat follower counts or engagement metrics as unique reach. Platforms do not deduplicate or filter bots in public counters.
+- Use 1578 without confirming the user can provide a logged-in TikTok session, or 799 without flagging its per-line cost.
+- Treat hashtag or search results as complete history. Platforms cap pagination depth, so runs return a recent slice.
 
 ## Report
 
-Give the user: which platforms were covered and which were not (naming Instagram and
-Facebook explicitly if relevant), the volume collected against the slice limit, the
-collection window, and that sentiment analysis is still theirs to do.
+Give the user which platforms were covered and which were not (naming Instagram and Facebook explicitly when relevant), the volume collected against pagination limits, the capture window, and note that sentiment analysis is a post-export step.

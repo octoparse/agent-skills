@@ -1,24 +1,20 @@
 # Property and travel market
 
-72 cloud templates covering real-estate listings and travel inventory — rentals, sales,
-hotels, flights. Grouped together because both are listing markets: the user wants
-prices, inventory, and availability for a place.
+72 cloud templates cover real estate listings and travel inventory (sales, rentals, hotels, short-term rentals, and flights). Both are listing markets where users want prices, inventory, and availability by location.
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
-## Step 1 — Which market
+## Step 1. Pick the category
 
 | The user wants | Section |
 |---|---|
-| homes or land to buy | [Property for sale](#property-for-sale) |
-| rentals | [Rentals](#rentals) |
-| hotel rates or availability | [Hotels](#hotels) |
-| short-term rentals | [Short-term rentals](#short-term-rentals) |
-| flights | [Flights](#flights) |
+| Homes or land for sale | [Property for sale](#property-for-sale) |
+| Rentals | [Rentals](#rentals) |
+| Hotel rates or availability | [Hotels](#hotels) |
+| Short-term rentals | [Short-term rentals](#short-term-rentals) |
+| Flights | [Flights](#flights) |
 
-Japan, France, Spain, and Italy carry the deepest property coverage. German property is
-not covered here — German strength sits in directories and B2B registries, see
-`lead-generation.md` and `company-supplier-research.md`.
+Japan, France, Spain, and Italy have the deepest property coverage. German property is not covered by preset templates (Germany's template strength is directories and B2B registries; see `lead-generation.md` and `company-supplier-research.md`).
 
 ## Property for sale
 
@@ -38,18 +34,14 @@ not covered here — German strength sits in directories and B2B registries, see
 | 385 <!-- id:385 --> | Metros Cúbicos Details Scraper | Mexico | FREE | 14 |
 | 421 <!-- id:421 --> | Vivanuncios Post Details Scraper | Spain/MX | FREE | 16 |
 | 1763 <!-- id:1763 --> | Zillow Details Scraper | US | FREE | 14 |
-| 1559 <!-- id:1559 --> | Zillow Listing Scraper (by keyword) | US | FREE | — |
+| 1559 <!-- id:1559 --> | Zillow Listing Scraper (by keyword) | US | FREE | n/a |
 | 2156 <!-- id:2156 --> | Zillow Profile Scraper | US | **STANDARD** | 19 |
 
-**Japan's Suumo family is the richest property data in the library** — 34 fields on used
-apartments, including the structured attributes (age, layout, station distance) that
-Japanese listings carry and Western sites do not.
+Japan's Suumo templates return the richest property schemas (up to 34 fields on used apartments, including building age, layout, and station distance).
 
-Idealista Italy splits listing from detail, with detail several times the per-line cost.
-Run listing wide, detail narrow.
+Idealista Italy splits listing from detail, with detail costing several times more per line. Run listing wide and detail narrow.
 
-2156 Zillow Profile is **agents**, not properties — it belongs to lead generation. Use
-1763 or 1559 for property data.
+2156 (`Zillow Profile Scraper`) collects real estate agents rather than properties. Use 1763 or 1559 for property listings.
 
 ## Rentals
 
@@ -58,11 +50,9 @@ Run listing wide, detail narrow.
 | 1753 <!-- id:1753 --> | CHINTAI Real Estate Listing Scraper | Japan | FREE |
 | 808 <!-- id:808 --> | Apamanshop Rental Listings Scraper | Japan | FREE |
 
-Rental coverage is Japan-only. For other markets, the for-sale templates above often
-carry rentals too if the user supplies rental listing URLs — check the template's input
-schema before promising it.
+Dedicated rental templates cover Japan only. For other markets, check whether the for-sale templates above accept rental listing URLs via `get_template(templateId=...)` before promising rental support.
 
-1753 has an unusable slug (`1753`) — look it up by id.
+1753 has a numeric slug (`1753`); look it up with `get_template(templateId=1753)`.
 
 ## Hotels
 
@@ -80,11 +70,9 @@ schema before promising it.
 | 1279 <!-- id:1279 --> | Tripadvisor Hotel Details Scraper | Japan | **STANDARD** |
 | 1421 <!-- id:1421 --> | Agoda Hotel Scraper | Korea | FREE |
 
-**1550 Google Hotel is the best free starting point** — global, no account gate, and it
-aggregates rates across booking sites.
+1550 (`Google Hotel Scraper`) is the default free starting point because it works globally without a plan gate and aggregates rates across booking sites.
 
-Booking.com is split by locale (1037/1035 Germany, 927 France, 1692 Spain). There is no
-global Booking template; pick the locale matching the user's market.
+Booking.com templates are split by locale (1037 and 1035 for Germany, 927 for France, 1692 for Spain). Pick the template matching the target market.
 
 ## Short-term rentals
 
@@ -93,7 +81,7 @@ global Booking template; pick the locale matching the user's market.
 | 120 <!-- id:120 --> | Airbnb Room Details Scraper | global | FREE |
 | 2219 <!-- id:2219 --> | Airbnb Hotel Details Scraper (Japan) | Japan | **STANDARD** |
 
-For Airbnb reviews rather than listings, see `review-reputation-analysis.md`.
+For Airbnb reviews instead of listings, see `review-reputation-analysis.md`.
 
 ## Flights
 
@@ -101,25 +89,16 @@ For Airbnb reviews rather than listings, see `review-reputation-analysis.md`.
 |---|---|---|---|
 | 1568 <!-- id:1568 --> | Check24 Flight Scraper | Germany | FREE |
 
-Flights have a preset template for Germany only. For any other market, state the template
-gap rather than substituting a travel-aggregator template, and offer **Octoparse Cloud
-Agent** (`../cloud-agent.md`) if the user names a specific site.
+Preset flight template coverage is Germany only. For any other market, state the template gap instead of substituting a travel aggregator, and offer Octoparse Cloud Agent (`../cloud-agent.md`) if the user names a specific public flight site.
 
 ## Do not
 
-- Promise live availability or bookable rates. Every template returns what the page
-  showed at collection time; travel pricing moves within hours.
-- Promise preset German property templates, or preset flight templates outside Germany.
-  State the template coverage gap and offer Cloud Agent if the user wants to target a
-  specific portal.
-- Use 2156 Zillow Profile for property data — it returns agents.
-- Run detail templates across a whole listing result. Idealista Italy and Seloger both
-  bill far more per line for detail than listing.
-- Read listing counts as market inventory. Portals de-duplicate and syndicate; the same
-  property appears on several sites and sometimes several times on one.
+- Promise live availability or bookable rates. Runs capture prices at collection time, and travel rates change quickly.
+- Promise preset German property templates or preset flight templates outside Germany. State the template gap and offer Cloud Agent for a specific portal.
+- Use 2156 (`Zillow Profile Scraper`) for property listings; it returns agents.
+- Run detail templates across a full listing result. Idealista Italy and Seloger charge far more per line for detail than for listing.
+- Treat listing counts as unique market inventory. Portals syndicate and duplicate listings across sites.
 
 ## Report
 
-Give the user: which portals were covered for their market, the listing count, the
-collection timestamp (because pricing decays fast), and the coverage gaps — German
-property, flights outside Germany, rentals outside Japan.
+Give the user which portals were covered, the listing count, the collection timestamp, and any template coverage gaps (German property, flights outside Germany, dedicated rental templates outside Japan).

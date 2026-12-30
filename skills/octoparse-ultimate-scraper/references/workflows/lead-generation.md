@@ -1,37 +1,31 @@
 # Lead generation
 
-106 templates carry the `Lead Generation` tag; 90 are cloud-capable. Two questions
-decide which one to use, in this order:
+106 templates carry the `Lead Generation` tag; 90 run in Octoparse Cloud. Answer two questions in order before picking a template:
 
-1. **What kind of lead?** — local business, B2B company, or enriching a list they have
-2. **Which market?** — determines whether a global template or a national directory wins
+1. **What kind of lead?** Local business, B2B company, or enriching a list the user already has.
+2. **Which market?** Decides whether a global template or a national directory is better.
 
-Answer 1 first. A user asking for "restaurant leads in Munich" needs the local-discovery
-track; Germany then narrows it to `Gelbe Seiten` rather than `Google Maps`.
+Answer question 1 first. "Restaurant leads in Munich" belongs to local discovery, and Germany then narrows the choice to `Gelbe Seiten` instead of `Google Maps`.
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
-## Step 1 — Track
+## Step 1. Pick the track
 
 | The user wants | Track |
 |---|---|
-| restaurants, clinics, salons, gyms, local stores, "businesses in <city>" | **Local discovery** |
-| companies, suppliers, agencies, outreach targets, "companies that do X" | **B2B discovery** |
-| emails or phones for names/URLs they already have | **Enrichment** |
+| Restaurants, clinics, salons, gyms, local stores, "businesses in <city>" | Local discovery |
+| Companies, suppliers, agencies, outreach targets, "companies that do X" | B2B discovery |
+| Emails or phones for names or URLs they already have | Enrichment |
 
-Mixed asks are almost always discovery → enrichment. Name the primary track, then chain.
+Mixed requests usually combine discovery and enrichment. Name the primary track first, then chain.
 
-## Step 2 — Market
+## Step 2. Match the market
 
-Global templates work anywhere but return generic fields. National directories return
-richer contact data for their own country and are usually free.
+Global templates work in many countries with generic fields. National directories return richer local contact data and are usually free.
 
-**Prefer the national directory when the user names one country.** Prefer the global
-template when the ask spans countries or names no country at all.
+Prefer a national directory when the user names one country. Prefer a global template when the request spans multiple countries or names none.
 
-Coverage is uneven, and saying so up front is better than a weak recommendation:
-
-| Market | Lead-gen depth | Go-to sources |
+| Market | Lead-gen templates | Go-to sources |
 |---|---|---|
 | Global / English | 25 | Google Maps, Google Search, Contact Details |
 | Germany | 22 | Gelbe Seiten, Das Telefonbuch, Dialo, Golocal, wlw, 11880 |
@@ -39,17 +33,13 @@ Coverage is uneven, and saying so up front is better than a weak recommendation:
 | Japan | 11 | Google Maps JP, iTown Page, IPROS, Hot Pepper Beauty |
 | Spain + LatAm | 9 | Yellow Pages Latin, Todo Está En Madrid |
 | Italy | 5 | Pagine Gialle, Pagine Bianche, Europages |
-| **Korea** | — | not covered; see e-commerce and social |
+| Korea | 0 | Not covered in Template Gallery; see Cloud Agent or Korean e-commerce and social |
 
-Korea has no preset lead-generation templates. Say so plainly — never force a
-neighbouring-market template — and offer either **Octoparse Cloud Agent**
-(`../cloud-agent.md`) for a specific Korean public directory/site (without enabling a paid
-`country` proxy unless the user explicitly approves extra traffic fees), or the Korean
-templates that do exist (e-commerce and social are its strongest areas).
+Korea has no preset lead-generation templates. State that plainly instead of forcing a neighbouring-market template. Offer Octoparse Cloud Agent (`../cloud-agent.md`) for a specific Korean public directory (without enabling a paid `country` proxy unless the user explicitly approves extra proxy traffic charges), or the Korean e-commerce and social templates that do exist.
 
 ## Local discovery
 
-**Global**
+### Global
 
 | id | Template | Acct | Yields |
 |---|---|---|---|
@@ -58,21 +48,11 @@ templates that do exist (e-commerce and social are its strongest areas).
 | 1875 <!-- id:1875 --> | Superpages Details Page Scraper | FREE | US directory; phone, website |
 | 1918 <!-- id:1918 --> | BBB Listing Scraper | FREE | US; phone plus accreditation signal |
 
-1577 is the default for "find businesses in <place>". Flag two things before running it:
-it needs a **STANDARD** account, and it is one of the more expensive templates per line —
-quote the figure from its live `pricing`.
+1577 is the default for finding local businesses in a place. Flag two points before running it: it requires a `STANDARD` account and carries a higher per-line price (quote the live `pricing` from `get_template`).
 
-**One location per task.** "Dentists in New York, Boston, and Chicago" is three runs, not
-one — the template is built around a single location and will not fan out. It widens
-coverage internally by splitting the location into a grid of search points, which has two
-consequences worth stating: the same business can appear more than once in raw output
-(deduplication happens in billing, so overlap does not automatically mean paying twice),
-and a location given too precisely oversplits into redundant, inefficient passes. Give it
-a city or district, not a street address.
+**One location per task.** "Dentists in New York, Boston, and Chicago" requires three tasks, not one. 1577 splits a location into a grid of search points to widen coverage, so raw output can contain duplicate businesses (Octoparse billing filters unique records, so duplicates in raw rows do not automatically mean paying twice). Give it a city or district rather than a street address; overly precise locations cause redundant oversplitting.
 
-See `templates/1577-google-maps-scraper/` for the full behaviour notes.
-
-**By market**
+### By market
 
 | id | Template | Market | Acct |
 |---|---|---|---|
@@ -98,31 +78,24 @@ See `templates/1577-google-maps-scraper/` for the full behaviour notes.
 | 1392 <!-- id:1392 --> | Eniro Scraper | Sweden | FREE |
 | 1454 <!-- id:1454 --> | Goudengids Scraper | Netherlands | FREE |
 
-Yellow-Pages-style sites usually ship a **Listing** and a **Details** template — 1087/1108
-for Australia, 1112/1118 for Canada, 1339/1398 for Italy. Listing is broader and cheaper;
-Details carries the contact fields. Start from Details for lead work.
+Yellow Pages directories usually ship separate Listing and Details templates (1087 and 1108 for Australia, 1112 and 1118 for Canada, 1339 and 1398 for Italy). Listing is broader and cheaper; Details carries contact fields. Start with Details for lead work.
 
-Germany's `Gelbe Seiten` has four variants (1059, 1613, 1682, 1683) splitting on keyword
-vs URL input and free vs cloud. Start with 1059 and only move up if the user needs
-URL-driven or higher-volume collection.
+Germany's `Gelbe Seiten` has four variants (1059, 1613, 1682, 1683) splitting on keyword vs. URL input. Start with 1059 unless the user needs URL-driven collection.
 
 ## B2B discovery
 
-**Global**
+### Global
 
 | id | Template | Acct | Yields |
 |---|---|---|---|
-| 15 <!-- id:15 --> | Google Search Scraper | FREE | SERP results, **no contact data** |
-| 2150 <!-- id:2150 --> | Google Search Email Finder (Premium) | FREE | search + contact extraction in one pass |
-| 2059 <!-- id:2059 --> | b2bMAP Suppliers Scraper | FREE | supplier directory |
-| 2075 <!-- id:2075 --> | Social Media Finder | FREE | social profiles from a name |
+| 15 <!-- id:15 --> | Google Search Scraper | FREE | SERP results, no contact data |
+| 2150 <!-- id:2150 --> | Google Search Email Finder (Premium) | FREE | Search and contact extraction in one pass |
+| 2059 <!-- id:2059 --> | b2bMAP Suppliers Scraper | FREE | Supplier directory |
+| 2075 <!-- id:2075 --> | Social Media Finder | FREE | Social profiles from a name |
 
-Contacts not needed → **15**. Contacts needed → **2150**.
+Use 15 when contact details are not needed. Use 2150 when emails or phones are needed. These two are alternatives, not a chain; 15's output does not feed 2150.
 
-These two are **not a chain.** Both take a search query, but 15's output does not feed
-2150. Pick one.
-
-**By market**
+### By market
 
 | id | Template | Market | Acct |
 |---|---|---|---|
@@ -137,8 +110,7 @@ These two are **not a chain.** Both take a search query, but 15's output does no
 | 2178 <!-- id:2178 --> | IPROS Company Search Results Scraper | Japan | FREE |
 | 2048 <!-- id:2048 --> | Europages Listing Scraper | Italy | FREE |
 
-France's Kompass splits list (2195) from detail (2171), with detail several times the
-per-line cost — run the list first, then the detail pass only on rows worth enriching.
+France's Kompass splits list (2195) from detail (2171), with detail costing several times more per line. Run the list pass first, then run detail only on shortlisted rows.
 
 ## Enrichment
 
@@ -148,50 +120,30 @@ per-line cost — run the list first, then the detail pass only on rows worth en
 | 1853 <!-- id:1853 --> | Google Maps Email Finder (by URLs) | Google Maps URLs | FREE |
 | 1576 <!-- id:1576 --> | Google Maps Email Finder | search term + location | **STANDARD** |
 
-**1386 is the default.** Free, takes any website URL, crawls to a configurable depth, and
-returns emails, phones, and eleven social networks. It attaches to the end of nearly every
-discovery template that yields a website.
+1386 is the default enrichment template. It is free, takes any website URL, crawls to a configurable depth, and returns emails, phones, and 11 social networks.
 
 Pick by what the user already has:
 
 | They have | Use |
 |---|---|
-| a search term only | 1576 — one step, but STANDARD and billed |
-| Google Maps URLs | 1853 — free, one step |
-| website URLs from anywhere | 1386 — free, deepest output |
+| A search term only | 1576 (one step, STANDARD and billed) |
+| Google Maps URLs | 1853 (free, one step) |
+| Website URLs from any source | 1386 (free, deepest output) |
 
-Real chains — the upstream field genuinely feeds the downstream input:
-
-    1577 Google Maps Scraper       ──Website──▶ 1386 Contact Details Scraper
-    1875 Superpages Details        ──Website──▶ 1386
-    1059 Gelbe Seiten / 908 / 1675 ──Website──▶ 1386
-
-Confirm the upstream template actually populates `Website` before promising the chain.
-Several directory templates expose a website column that is empty for most rows.
+Verified chains that feed `Website` into 1386 (`Contact Details Scraper`): 1577 (`Google Maps Scraper`), 1875 (`Superpages Details`), and 1059 / 908 / 1675 (`Gelbe Seiten`, `Das Telefonbuch`, `Dialo.de`). Confirm that the upstream template populates `Website` before promising the chain, because some directories leave it empty for most rows.
 
 ## Do not
 
-- Recommend `Zillow Details Scraper` (1763), `Idealo Price Comparison Scraper` (876),
-  `AutoScout24 Spain Scraper` (1647), `Coppel` (1659), `Elektra` (1661), or `Falabella`
-  (1104) for leads. They carry the `Lead Generation` tag but are real-estate and
-  e-commerce tools — this noise is heaviest in the Spanish set.
-- Treat review templates as a lead source. Reviews enrich a business already found.
-- Chain a Google Maps detail template after 1577, 1859, or 1865. All three already
-  collect detail pages internally; you would pay twice for the same rows.
-- Rule out 1576 or 2150 because the catalog shows no email field. Both hide their real
-  output behind an internal second stage — the catalog marks these `unknown`, not absent.
-  Confirm against `get_template(templateId=…)`.
-- Offer a STANDARD-gated template (1577, 1053, 1352, 1677, 1865) to a free account
-  without flagging the gate. Some of them are free per line, so the gate is invisible
-  from the price.
+- Recommend `Zillow Details Scraper` (1763), `Idealo Price Comparison Scraper` (876), `AutoScout24 Spain Scraper` (1647), `Coppel` (1659), `Elektra` (1661), or `Falabella` (1104) for leads. They carry the `Lead Generation` tag but scrape real estate or e-commerce.
+- Treat review templates as a lead source. Reviews enrich businesses already found.
+- Chain a Google Maps detail template after 1577, 1859, or 1865. All three already collect detail pages internally.
+- Rule out 1576 or 2150 because the catalog marks their email field unknown. Both extract contacts in an internal second stage; confirm via `get_template(templateId=...)`.
+- Offer a `STANDARD` template (1577, 1053, 1352, 1677, 1865) to a free account without flagging the tier gate.
 
 ## Report
 
-Give the user: the template or chain, why it fits their market, the fields they will
-actually get, and the honest gap. The gap is usually one of:
-
-- 1577 returns no email; enrichment is a separate, billed step
-- website-based enrichment only covers rows where the upstream website column is filled
-- a national directory covers one country — a multi-market ask needs one run per market
-- Korea has no preset lead-generation templates; its template coverage is e-commerce and
-  social (use Cloud Agent for specific Korean public directories)
+Give the user the chosen template or chain, why it fits their market, the fields returned, and the honest gaps:
+- 1577 returns no email; enrichment is a separate step.
+- Website enrichment covers only rows where the upstream website column is populated.
+- National directories cover one country; multi-country requests need one run per market.
+- Korea has no preset lead-generation templates; use Cloud Agent for specific Korean public directories or use Korean e-commerce and social templates.

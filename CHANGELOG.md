@@ -1,8 +1,8 @@
 # Changelog
 
-Claude Code delivers updates only when the manifest `version` changes — pushing commits
-without bumping it has no effect, and `/plugin update` will report "already at the latest
-version". Every user-visible change therefore needs an entry and a bump.
+Claude Code delivers updates only when the manifest `version` changes. Pushing commits
+without bumping it has no effect, and `/plugin update` reports "already at the latest
+version". Every user-visible change needs a changelog entry and a version bump.
 
 ## 3.0.0 (2026-12-30)
 
@@ -36,7 +36,7 @@ Aligns the repository with the 17-tool hosted Octoparse MCP server (`https://mcp
 
 - **Removed the retired dataset capability** (`references/dataset-capability.md` and all references to `describe_ecommerce_dataset`, `ecommerce_data_task`, and `query_collected_reviews`). Uncovered marketplaces such as Temu and TikTok Shop route to Cloud Agent (or the separate Data Hub MCP where Data Hub Apps apply).
 
-## 2.3.0 — 2026-08-12
+## 2.3.0 (2026-08-12)
 
 ### Added
 
@@ -53,7 +53,7 @@ Aligns the repository with the 17-tool hosted Octoparse MCP server (`https://mcp
 - `collectedRows` is not trusted on a task that ran before the session. A completed task
   returned `0` alongside a valid lot; row counts come from the export now.
 
-## 2.2.0 — 2026-08-12
+## 2.2.0 (2026-08-12)
 
 **Action required if you installed 2.1.0 or earlier in Claude Code.** The plugin and the
 marketplace were both named `octoparse`, so installing meant typing
@@ -76,16 +76,16 @@ marketplace were both named `octoparse`, so installing meant typing
   corrected against the actual CLI syntax, and the free quota is described as a quota
   rather than a tier.
 
-## 2.1.0 — 2026-08-11
+## 2.1.0 (2026-08-11)
 
-Corrections and hardening on top of 2.0.0. **Update if you installed at any point during
-the 2.0.0 window**: two of these change the advice the agent gives you.
+Corrections and hardening on top of 2.0.0. **Update if you installed during the 2.0.0
+window** because two changes affect the advice the agent gives.
 
 ### Fixed
 
 - **Free allowance is 2,000 rows per month, not per week.** The earlier figure was four
-  times too generous, so cost estimates and suggested schedules were wrong. Cadence advice
-  is recalculated — most daily schedules do not fit a free account.
+  times too high, so cost estimates and suggested schedules were wrong. Cadence advice
+  was recalculated.
 - **The agent no longer handles your API key.** It prints instructions and waits; it will
   not accept a key pasted into the conversation, and will not write one to a file, a
   command argument, or an environment variable on your behalf.
@@ -108,7 +108,7 @@ the 2.0.0 window**: two of these change the advice the agent gives you.
 - Template knowledge packs reconnected, keyed by template id, with the Google Maps
   one-location-per-task constraint now stated in the lead-generation guide.
 
-## 2.0.0 — 2026-08-11
+## 2.0.0 (2026-08-11)
 
 Rebuilt around a single entry-point skill covering the full template library.
 

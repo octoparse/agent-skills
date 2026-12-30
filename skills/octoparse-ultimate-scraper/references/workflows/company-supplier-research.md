@@ -1,18 +1,14 @@
 # Company and supplier research
 
-Vetting companies rather than contacting them: registry data, financials, filings,
-supplier catalogues, service-provider directories.
+Vetting companies rather than contacting them: registry data, financials, filings, supplier catalogues, and service-provider directories.
 
-**Boundary with `lead-generation.md`:** go there when the goal is a contactable list —
-emails, phones, outreach. Come here when the goal is judging or shortlisting a company.
-The same directory site often serves both; the difference is which fields matter.
+**Boundary with `lead-generation.md`.** Use `lead-generation.md` when the goal is an outreach list with emails and phones. Use this guide when the goal is evaluating or shortlisting companies. The same directory can serve both; the difference is which fields matter.
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
 ## Registries and company data
 
-The only source of legally-filed company data — registration numbers, officers,
-financials, filings. Coverage is Europe and Japan; there is no US or UK registry template.
+Registries provide legally filed company data: registration numbers, officers, financials, and filings. Preset template coverage is limited to Europe and Japan; there is no US or UK registry template.
 
 | id | Template | Market | Acct |
 |---|---|---|---|
@@ -24,12 +20,9 @@ financials, filings. Coverage is Europe and Japan; there is no US or UK registry
 | 2189 <!-- id:2189 --> | Verif annuaire des entreprises (détail) | France | FREE |
 | 1311 <!-- id:1311 --> | Baseconnect Company Info Scraper | Japan | FREE |
 
-France has the deepest registry coverage — three independent sources (Pappers, Societe,
-Verif), which is enough to cross-check a company. Germany has one (North Data). Japan has
-one (Baseconnect).
+France has three independent registry sources (Pappers, Societe, Verif), Germany has North Data, and Japan has Baseconnect.
 
-Societe and Verif each split **search/list** from **detail**. Run the list template to
-find companies, then the detail template only on the shortlist.
+Societe and Verif split search/list from detail. Run the list template first, then run detail only on the shortlist.
 
 ## Supplier and B2B catalogues
 
@@ -49,13 +42,9 @@ find companies, then the detail template only on the shortlist.
 | 2184 <!-- id:2184 --> | IPROS Product Search Results Scraper | Japan | FREE |
 | 2191 <!-- id:2191 --> | MISUMI Product Listing Scraper | Japan | **STANDARD** |
 
-**Kompass has four templates at wildly different prices** for overlapping data — the
-global one (1199) is free while the German one (1053) is the most expensive in this guide,
-with the two French templates in between. Check 1199 covers the need before reaching for
-1053.
+Kompass has four templates with wide price differences for overlapping data. Global 1199 is free while German 1053 is the most expensive template in this guide, with the two French templates in between. Check 1199 first.
 
-Japan's industrial sourcing is well covered: IPROS by company (2178) or by product
-(2184), MISUMI for parts catalogues (2191). This is the strongest Japanese B2B set.
+Japan's industrial sourcing is covered by IPROS (2178 by company, 2184 by product) and MISUMI (2191 for parts catalogues).
 
 ## Service providers and software vendors
 
@@ -67,43 +56,25 @@ Japan's industrial sourcing is well covered: IPROS by company (2178) or by produ
 | 887 <!-- id:887 --> | GoodFirms Scraper (Service Directory) | global | **STANDARD** |
 | 2006 <!-- id:2006 --> | LinkedIn Company Profile Scraper | global | **STANDARD** |
 
-For agency and software-vendor shortlisting, Clutch and GoodFirms carry ratings and
-service categories that registries do not.
+Clutch and GoodFirms return ratings and service categories that registries omit.
 
-2006 is one of the 13 templates with an unusable slug (`aaaaaaaaa`) — look it up with
-`get_template(templateId=2006)`. LinkedIn templates are also the most fragile in the
-library; expect partial results.
+2006 has an unusable slug (`aaaaaaaaa`); look it up with `get_template(templateId=2006)`. LinkedIn templates are fragile; expect partial results.
 
 ## Typical sequence
 
-Vetting is usually three passes, each narrowing the set:
-
-    1. discover     supplier catalogue or service directory  ──▶ candidate companies
-    2. verify       registry template on the shortlist       ──▶ filings, size, status
-    3. contact      1386 Contact Details Scraper             ──▶ outreach details
-
-Step 3 belongs to `lead-generation.md`. Only run it on companies that survive step 2 —
-enriching contacts for companies you are about to reject is wasted spend.
+Vetting usually runs in three narrowing passes:
+1. **Discover.** Run a supplier catalogue or service directory to gather candidate companies.
+2. **Verify.** Run a registry template on the shortlist to check filings, size, and status.
+3. **Contact.** Run 1386 (`Contact Details Scraper`, see `lead-generation.md`) only on companies that pass step 2.
 
 ## Do not
 
-- Expect preset US or UK registry templates. Template coverage is Germany, France, and
-  Japan only. For US/UK or other public registries (such as Companies House or SEC),
-  state the template gap rather than substituting a directory listing, and offer
-  **Octoparse Cloud Agent** (`../cloud-agent.md`) to scrape the public registry site.
-- Treat a Yellow-Pages-style directory as company data. `Gelbe Seiten`, `Pagesjaunes`,
-  and `Yellow Pages` carry name, address, phone and category — not registration numbers,
-  officers, or financials. They belong in `lead-generation.md`.
-- Reach for 1053 Kompass Germany before checking whether 1199 Kompass, which is free,
-  answers the question.
-- Use consumer directories — Tabelog, Guru Navi, Hot Pepper, Just Eat, Craigslist — for
-  B2B research. They surface in the same category tag but describe restaurants and
-  classifieds.
-- Rely on LinkedIn templates for anything time-critical.
+- Expect preset US or UK registry templates. Template coverage is Germany, France, and Japan only. For US, UK, or other public registries (such as Companies House or SEC), state the template gap instead of substituting a directory listing, and offer Octoparse Cloud Agent (`../cloud-agent.md`) to target the public registry site.
+- Treat Yellow Pages directories (`Gelbe Seiten`, `Pagesjaunes`, `Yellow Pages`) as filed company data. They belong in `lead-generation.md`.
+- Pick 1053 (`Kompass Leads Scraper`) before checking whether free 1199 (`Kompass Data Scraper`) covers the need.
+- Use consumer directories (Tabelog, Guru Navi, Hot Pepper, Just Eat, Craigslist) for B2B research.
+- Rely on LinkedIn templates for time-critical workflows.
 
 ## Report
 
-Give the user: which companies were found, what was verifiable from a registry versus
-what came from a self-reported directory listing, and the coverage gap for their markets.
-The registry/directory distinction matters — directory data is submitted by the company
-itself and is not independently filed.
+Give the user which companies were found, which facts came from an official registry versus a self-reported directory listing, and any template coverage gaps for their target markets.

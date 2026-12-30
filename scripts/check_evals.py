@@ -24,7 +24,7 @@ import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILL_DIR = REPO_ROOT / "skills" / "octoparse-ultimate-scraper"
-EVAL_DIR = SKILL_DIR / "evals"
+EVAL_DIR = REPO_ROOT / "evals"
 CATALOG = REPO_ROOT / "data" / "catalog.json"
 
 # Any `references/...md` or `<name>.md` mentioned inside an eval must exist.

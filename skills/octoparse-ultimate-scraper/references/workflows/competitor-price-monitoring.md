@@ -1,33 +1,28 @@
 # Competitor and price monitoring
 
-Watching products the user already tracks: price, stock, ratings, seller. 50 cloud
-templates collect e-commerce **detail** pages.
+Watching products the user already tracks: price, stock, ratings, and seller. 50 cloud templates collect e-commerce detail pages.
 
-If the user instead wants to discover what is selling in a category, that is
-`product-market-research.md` — the split is detail pages versus listing pages.
+If the user wants to discover what sells in a category instead, use `product-market-research.md`. Price monitoring uses detail pages; market research uses listing pages.
 
 For marketplaces outside the Template Gallery (including Temu, TikTok Shop, or regional stores), use Octoparse Cloud Agent (`create_agent_scraper` for Build & Run recurring tracking, or `create_agent_data_task` for a Quick Run one-off check; see `../cloud-agent.md`).
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
-## Step 1 — Establish the input key
+## Step 1. Establish the input key
 
-Detail templates need product identity, and the accepted form differs. Ask which the
-user has before choosing:
+Detail templates require product identifiers, and the accepted form varies. Ask which input the user has before picking a template:
 
 | They have | Look for |
 |---|---|
-| ASINs | an "ASIN" template — 355 (JP), 99 (DE) |
-| product URLs | a "by URL" template — most detail templates |
-| search keywords | a keyword-driven detail template — 1931 (eBay), or route via listing first |
+| ASINs | an ASIN template such as 355 (JP) or 99 (DE) |
+| Product URLs | a "by URL" detail template |
+| Search keywords | a keyword-driven detail template such as 1931 (eBay), or run a listing pass first |
 
-If they have only a category or a brand, run a listing template from
-`product-market-research.md` first, then feed its product URLs into a detail template.
+If the user has only a category or brand, run a listing template from `product-market-research.md` first, then pass its product URLs into a detail template.
 
-## Step 2 — Match the marketplace
+## Step 2. Match the marketplace
 
-Amazon is the deepest family and is **per-country, not global** — a template for one
-Amazon domain will not scrape another.
+Most older Amazon templates target a single country domain and will not scrape another.
 
 | id | Template | Market | Acct | Fields |
 |---|---|---|---|---|
@@ -41,21 +36,13 @@ Amazon domain will not scrape another.
 | 444 <!-- id:444 --> | Amazon Product Detail Scraper | Mexico | **STANDARD** | 16 |
 | 1153 <!-- id:1153 --> | Amazon Scraper | US/EN | FREE | 25 |
 
-**2218 is the default when the country is not fixed** — it spans 22 marketplaces from one
-template. Reach for a country template when the user needs fields that only the local
-storefront exposes.
+2218 is the default when the country is not fixed because it spans 22 marketplaces in one template. Use a single-country template when the user needs local storefront fields.
 
-**A country template does not guarantee local currency.** Verified: scraping amazon.de
-returned prices in USD, because the cloud runner's location drives currency and shipping,
-not the site selection. If local currency matters, use a template with a postal-code or
-zip field (99 for Germany, 97 for the US) and set it, or offer **Cloud Agent** with a
-geo-proxy (`country="DE"`, only after explicit user consent for extra proxy traffic
-charges; see `../cloud-agent.md`). Otherwise tell the user prices may need conversion.
+**A country template does not guarantee local currency.** Scraping amazon.de returned USD prices because the cloud runner's location controlled currency and shipping. If local currency matters, pick a template with a postal-code or zip field (99 for Germany, 97 for the US) and set it, or offer Cloud Agent with a geo-proxy (only after explicit user consent for extra proxy traffic credit charges; see `../cloud-agent.md`). Otherwise state that prices may need conversion.
 
-The ASIN variants (355, 99) are the cheapest per line. Prefer them whenever the user
-already has ASINs.
+The ASIN variants (355, 99) cost less per line than URL-based detail templates. Prefer them when the user already has ASINs.
 
-**Other marketplaces**
+### Other marketplaces
 
 | id | Template | Market | Acct |
 |---|---|---|---|
@@ -83,8 +70,7 @@ already has ASINs.
 | 2093 <!-- id:2093 --> | Auction Product Info Scraper | Korea | FREE |
 | 2148 <!-- id:2148 --> | Gmarket product information scraper | Korea | FREE |
 
-Korea's e-commerce coverage is the strongest part of its template set — 13 templates,
-against zero for lead generation. Reach for it confidently here.
+Korea has 13 e-commerce templates, making e-commerce its strongest area in the Template Gallery.
 
 ## Step 3. Scheduled and repeat runs
 
@@ -92,7 +78,7 @@ Octoparse MCP supports cloud schedules via `update_scraper` (see `octoparse-task
 
     start_cloud_run(taskId="<taskId>")
 
-Scheduled cloud runs require a **Standard plan or higher** (not available on Free or Basic). On Free and Basic ($19/month), repeat monitoring uses manual `start_cloud_run` calls and counts toward the monthly row allowance (2,000 rows/month and 100 rows/run on Free; 10,000 rows/month on Basic), while pay-per-result templates at $2 per 1,000 rows or higher charge from credits. Size the run in rows and credits before committing to a cadence.
+Scheduled cloud runs require a **Standard plan or higher** (not available on Free or Basic). On Free and Basic ($19/month), repeat monitoring uses manual `start_cloud_run` calls and counts toward monthly rows (2,000 rows/month and 100 rows/run on Free; 10,000 rows/month on Basic), while pay-per-result templates at $2 per 1,000 rows or higher charge from credits. Size the run in rows and credits before committing to a cadence.
 
 New schedule rules in `update_scraper` start disabled until you pass `state: "enabled"`, and `times` run in the account time zone (`timeZoneOffset` from `get_scraper`).
 
@@ -100,21 +86,14 @@ Re-running preserves prior lots. Each run creates a new `lotNo`, `list_cloud_run
 
 ## Do not
 
-- Assume every Amazon template is single-country. The older ones are, but 2218 and
-  2280 span 22 marketplaces and 1153 covers 21 via a `site` picker. Check `sourceTree`
-  before duplicating work across country templates.
-- Promise local currency from a country template. Verified: amazon.de returned USD.
-- Use a listing template to monitor price. Listing pages carry a display price but omit
-  stock, seller, variant, and shipping fields.
-- Promise price history. Every template returns the price at collection time; history
-  only exists if the user re-runs and stores the results themselves.
+- Assume every Amazon template is single-country. 2218 and 2280 span 22 marketplaces, and 1153 covers 21 via a `site` picker. Check `sourceTree` before duplicating work across country templates.
+- Promise local currency from a country template. Scraping amazon.de returned USD.
+- Use a listing template to monitor prices. Listing pages omit stock, seller, variant, and shipping fields.
+- Promise price history from a single run. Each run captures prices at collection time only.
 - Force an unrelated template onto an uncovered marketplace (such as Temu, TikTok Shop, or a niche storefront). Route to Octoparse Cloud Agent (`../cloud-agent.md`) instead.
 - Promise scheduled cloud runs on Free or Basic, or enable a high-frequency schedule without checking row and credit spend.
-- Ignore the STANDARD gate on 2218, 97, 355, 99, 113, 1377, 1410, 315, and 804. Several
-  are free per line, so the gate is invisible from the price column.
+- Ignore the `STANDARD` gate on 2218, 97, 355, 99, 113, 1377, 1410, 315, and 804.
 
 ## Report
 
-Give the user: the template (or Cloud Agent scraper), the input key it needs (ASIN / URL
-/ keyword), the fields returned, the per-run row estimate, and the recurring schedule or
-manual re-run cadence sized to their monthly allowance.
+Give the user the chosen template or Cloud Agent scraper, the required input key (ASIN, URL, or keyword), the fields returned, the per-run row and credit estimate, and the recurring schedule (Standard+) or manual re-run cadence.

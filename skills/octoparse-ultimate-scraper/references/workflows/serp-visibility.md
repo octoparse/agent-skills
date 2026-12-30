@@ -1,28 +1,22 @@
 # Search visibility
 
-25 cloud templates capturing search engine result pages. Use when the user wants to see
-what a search engine returns — for their brand, a competitor, or a keyword set.
+25 cloud templates capture search engine result pages. Use this guide when the user wants to inspect what a search engine returns for a brand, competitor, or keyword set.
 
-**Scope: search results, not SEO metrics.** These templates capture what an engine
-returns for a query. Backlinks, domain authority, keyword volume, CPC, traffic estimates
-and rank-tracking-over-time are a different class of data and belong to a dedicated SEO
-platform — when a request asks for those, say so and point there rather than substituting
-SERP data. Read the [Do not](#do-not) section first.
+**Scope: search results, not SEO metrics.** These templates capture what an engine displays for a query. Backlinks, domain authority, keyword volume, CPC, traffic estimates, and rank history require a dedicated SEO tool. When a user asks for those metrics, state the boundary plainly and point to an SEO platform instead of substituting SERP rows.
 
 `<!-- id:N -->` markers are checked by `scripts/build_catalog.py validate`.
 
-## Step 1 — Which engine
+## Step 1. Pick the search engine
 
-Engine choice follows the user's market, not habit. Google is not the default everywhere:
-Naver leads in Korea and Yahoo holds real share in Japan.
+Engine choice follows the target market. Naver leads in Korea and Yahoo holds significant share in Japan.
 
-| Market | Reach for |
+| Market | Engine and template |
 |---|---|
-| global / most Western markets | Google (15) |
+| Global and most Western markets | Google (15) |
 | Korea | Naver (1381), then Google |
 | Japan | Yahoo! Japan (1734), then Google |
 | France | Google, plus Qwant (1488) for public-sector context |
-| privacy-conscious segments | DuckDuckGo (1040), Startpage (1479), Ecosia (1091) |
+| Privacy-focused segments | DuckDuckGo (1040), Startpage (1479), Ecosia (1091) |
 | China | Baidu (1469) |
 
 ## Templates
@@ -51,22 +45,14 @@ Naver leads in Korea and Yahoo holds real share in Japan.
 | 1493 <!-- id:1493 --> | Search Engine Aggregator | multiple | global | **STANDARD** | 5 |
 | 1747 <!-- id:1747 --> | Google News Scraper (by URL) | Google News | global | FREE | 8 |
 
-## The field-depth cliff
+## Field-depth differences
 
-**15 Google Search Scraper returns 35 fields. Every other engine returns 4 to 13.**
+15 (`Google Search Scraper`) returns 35 fields, including position, sitelinks, ratings, snippet, displayed URL, and pagination state. Every other engine returns 4 to 13 fields (mostly title, URL, and description).
 
-This is the single most important constraint here. Google's template carries position,
-sitelinks, ratings, snippet, displayed URL, and pagination state. Bing, DuckDuckGo,
-Startpage, AOL, and OneSearch carry roughly title, URL, and description.
-
-Consequences for cross-engine work:
-
-- Comparing across engines is limited to **title, URL, and rough position**. Rich
-  snippets, ratings, and sitelinks exist only for Google.
-- 652 is cheap but returns **2 fields** and only the top 5 results. It is a presence
-  check, not a SERP capture. Use 15 for anything analytical.
-- 1493 Search Engine Aggregator queries several engines but returns 5 fields, so it
-  inherits the shallow schema rather than Google's.
+Consequences for cross-engine comparisons:
+- Cross-engine analysis is limited to title, URL, and rough position. Rich snippets, ratings, and sitelinks exist only on Google.
+- 652 returns 2 fields for the top 5 results only. Use it for a presence check, and use 15 for SERP analysis.
+- 1493 (`Search Engine Aggregator`) queries multiple engines but returns 5 fields.
 
 ## Repeat capture
 
@@ -74,24 +60,17 @@ Octoparse does not provide a rank-tracking dashboard, but you can automate repea
 
     start_cloud_run(taskId="<taskId>")
 
-Each run creates a new `lotNo` and draws on your monthly rows (2,000 rows/month and 100 rows/run on Free; 10,000 rows/month on Basic; unlimited on Standard and above) or pay-per-result credits. Size the run before setting a cadence: 20 keywords across 2 engines is roughly 200 rows per capture.
+Each run creates a new `lotNo` and draws on monthly rows (2,000 rows/month and 100 rows/run on Free; 10,000 rows/month on Basic; unlimited on Standard and above) or pay-per-result credits. Size the capture before setting a cadence: 20 keywords across 2 engines produces roughly 200 rows per capture.
 
 ## Do not
 
-- Offer SEO metrics. No backlink, domain-authority, keyword-volume, CPC, or traffic
-  template exists. When a user asks for those, say the library does not cover them and
-  point them at a dedicated SEO tool. Do not substitute SERP data and call it SEO
-  analysis.
-- Present 652 as a SERP scraper. Two fields, top 5 results.
+- Offer SEO metrics. No backlink, domain-authority, keyword-volume, CPC, or traffic template exists. Point the user to a dedicated SEO tool instead of calling SERP data SEO analysis.
+- Use 652 as a full SERP scraper. It returns 2 fields and only the top 5 results.
 - Compare rich snippets across engines. Only Google's template returns them.
-- Treat a single capture as a ranking. SERPs are personalised, localised, and volatile;
-  one run is one observation from one location.
+- Treat a single run as a stable ranking. SERPs vary by personalization, location, and time.
 - Assume Google is the right engine for Korea or Japan without asking.
-- Reach for 2150 Google Search Email Finder here — it is a lead-generation template that
-  happens to sit in the same category tag. See `lead-generation.md`.
+- Use 2150 (`Google Search Email Finder`) here. It belongs in `lead-generation.md`.
 
 ## Report
 
-Give the user: which engines were captured, how many results per query, the field-depth
-difference between Google and everything else, the capture timestamp, and — when they
-asked an SEO question — a clear statement of what this library cannot answer.
+Give the user which engines were captured, how many results per query came back, the field-depth difference between Google and other engines, the capture timestamp, and a clear statement of what the Template Gallery cannot answer if they asked for SEO metrics.
